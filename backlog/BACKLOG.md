@@ -31,7 +31,6 @@ _(WIP limit: 3)_
 |---|---|---|---|---|
 | [[ATL-006-story-phase-c-ein-bank-stripe\|ATL-006]] | Complete Phase C — EIN + Mercury + Stripe | legal | p1 | in-progress (EIN ETA Jul 1-10, Atlas-managed) |
 | [[ATL-014-story-api-observability\|ATL-014]] | Wire API observability (foundation shipped 2026-06-07 — 16/19 sites + worker reader + ESLint guard + 5 high-value handler logs remain) | eng | p1 | in-progress |
-| [[ATL-037-story-obsidian-vault-backup-cron\|ATL-037]] | Vault backup cron (engineering complete 2026-06-07 — pending user gh-create + remote + cron-install) | ops | p1 | in-progress |
 
 ## Up Next (queued, this week / next)
 
@@ -94,6 +93,7 @@ Two skill-generated backlogs (`freshness-table.md` 2026-04-30 + `claude-automati
 - 2026-06-07 — [[ATL-025-story-freshness-row-evidence|ATL-025]] — Per-row evidence subtitle (antatlas-app `9c1eec7` — push pending)
 - 2026-06-07 — [[ATL-007-story-oauth-callbacks|ATL-007]] — OAuth callbacks shipped (real-system verification; E2E test split to [[ATL-044-task-oauth-e2e-test|ATL-044]])
 - 2026-06-07 — [[ATL-044-task-oauth-e2e-test|ATL-044]] — OAuth E2E test landed (antatlas-api `ecdc4e8`, 670/670 api suite green)
+- 2026-06-07 — [[ATL-037-story-obsidian-vault-backup-cron|ATL-037]] — Vault backup cron live (private repo + hourly cron + verified smoke test). Risk-3 → Risk-1
 
 _(see [[DONE]] for full log)_
 
