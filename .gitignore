@@ -1,0 +1,12 @@
+# OS-level noise
+.DS_Store
+*.swp
+*.tmp
+
+# Obsidian workspace state (per-machine UI state, not content)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+
+# Local cache (not real content)
+.trash/

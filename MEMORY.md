@@ -1,0 +1,105 @@
+# Memory Index — AntAtlas
+
+Organized by domain. Wikilinks `[[slug]]` resolve across folders automatically; markdown links below carry the full path.
+
+## Convention for future memories
+
+When saving a new memory, route by topic:
+
+| Folder | What goes there |
+|---|---|
+| `architecture/` | System design, product logic, code references (backend/frontend/parsers/freshness/impact) |
+| `gtm/` | Pricing, roadmap, sales, ICP, positioning, partner kits |
+| `legal/` | Entity, payments/invoicing, tax, compliance, fundraising mechanics |
+| `process/` | Feedback rules — how to work, when to verify, what not to do (all `feedback_*` memories) |
+| `ops/` | Operational TODOs, config-to-do, time-bound action items |
+| `people/` | Humans in the funnel — design partners, prospects, advisors, investors. One file per person (`person_<firstname>_<lastname>.md` or `person_<handle>.md`). Frontmatter: role, source, status, last-contact. Narrative beats fields. |
+| `backlog/` | THE work backlog (epics/stories/tasks, ID `ATL-NNN`). Convention in [[process/feedback_backlog_system]]. Update on every work-related conversation. |
+
+If a memory genuinely spans two domains, put it where its **primary action** lives, link from the other.
+
+---
+
+## Architecture
+
+- [AntAtlas backend project context](architecture/project_antatlas_backend.md) — monorepo at backend/, local pnpm path, build commands, all 9 phases complete
+- [AntAtlas Backend Reference](architecture/ref_backend.md) — Fastify API endpoints, BullMQ job chain, Prisma models, plugins, integrations, constants
+- [AntAtlas Frontend Reference](architecture/ref_frontend.md) — React SPA: pages, components, hooks, all API endpoints, routing, types, state management
+- [Engine redesign (P1+P2+12/17 P3 shipped 2026-05-02)](architecture/project_engine_redesign_diagrams.md) — webhook-first / event-log / spec-first hybrid; 4 diagrams + hot zones; 5 open: 2 Atlassian-scope-gated (B.1/2), 3 prod-cutover-gated (C.1/2/3) with explicit ownership
+- [Freshness decision logic](architecture/project_freshness_decision_logic.md) — canonical rules for freshness algo: 4 filters, category weights, BREAKING_SET, match thresholds, proposal state machine, worked examples, blind spots, constants
+- [AntAtlas Freshness Workflow](architecture/ref_freshness_workflow.md) — as-built dual-track scoring (legacy FreshnessScore vs new DocFreshnessState), triggers, weights, failure modes, Staff-Eng audit + 6/10 rating
+- [Impact feature (F3) system design](architecture/project_impact_feature_system_design.md) — post review-trio refinement: drafter + diff + Confluence write-back; trust-gate adds `docBodyToLLM` consent; abstain path; gated 2-stage rollout (F3a decision-support, F3b eval-gated write-back)
+- [AntAtlas MCP Server — System Design](architecture/project_mcp_server_system_design.md) — new `packages/mcp` (HTTP/SSE + stdio), **per-customer subdomain (`<orgSlug>.mcp.antatlas.dev`) + 5 isolation primitives (subdomain identity / PAT / Postgres RLS / per-org cache namespace / per-org rate limits)**, tier-based deployment upgrades (Team shared → Enterprise dedicated → optional self-host), PAT auth, 3 MVP tools, Postgres FTS for MVP→pgvector Phase 2, read-only by design, capacity plan 5/50/200 customers, unlocks $390→$990 pricing trajectory
+- [AntAtlas MCP — App Connections & Boundaries](architecture/project_mcp_connections_diagram.md) — wildcard DNS → subdomain → orgId resolution → PAT auth → RLS → cache → query → SSE response flow; ownership table per resource; what MUST be shared (RLS GUC, Prisma version, logging) vs what may diverge between processes
+- [API Observability](architecture/project_api_observability.md) — Structured pino logging on every Fastify route — requestId per request, orgId/userId attached, requestId propagated into BullMQ job payloads as parentRequestId, strict redaction. Day-one prerequisite for First Contact.
+- [Job Dedup Keys (deterministic BullMQ jobId)](architecture/project_job_dedup_keys.md) — Deterministic BullMQ jobId derivation rule per call site. Closes the duplicate-chain class (GitHub retries, user double-click, restart mid-chain). Convention table + retention sizing + chain hand-off rules + orgId-scoped keys for multi-tenant safety.
+- [Zod Schema Scaffolding at Process/Trust Boundaries](architecture/project_zod_schema_scaffolding.md) — Zod schemas at every process/trust boundary — webhooks, BullMQ job payloads, Anthropic responses, Fastify routes. Env is already Zod'd via config.ts; this design fills the remaining boundaries. Replaces JSON.parse-as-cast and naked TS interfaces.
+
+## GTM
+
+- [Pricing model snapshot 2026-06-01-v2 (cost-truthful)](gtm/project_pilot_pricing_2026_05.md) — 4-tier ladder: $0 Design Partner / $390 Team (list $500) / $1,490 Business / $4,500+ Enterprise (or $2,900 BYOK). Solo $150 KILLED. Sept 1 SLA gate: hours/week per customer must hit ≤1h or switch to Path B/C.
+- [Pricing deep investigation 2026-06-01](gtm/project_pricing_investigation_2026_06.md) — standalone investigation: full competitor research (10 tools), cost model methodology, 3 scenarios (current/target/moderate), 3 paths (Team-keep/skip/raise), Sept 1 SLA gate decision framework, LLM cost audit recommendation. **§6: 18-month pricing trajectory** $390→$990 Team / $1,490→$3,490 Business / $4,500→$12,500 Enterprise tied to knowledge graph + MCP + spec drift; platform-earned-not-declared rule with 5 criteria. Re-read when actuals change.
+- [Roadmap to paid + WebSummit Nov 2026](gtm/project_roadmap_to_paid_2026_06.md) — 22-week dated plan in 5 phases (Pre-flight Jun 1-21 / First Contact Jun 22 - Jul 12 / Pilot Run Jul 13 - Sep 6 / Convert Sep 7-27 / Raise+WebSummit Sep 28 - Nov 10). Hard deadlines, exit gates, risk table. Target: ≥5 paid + ≥$1.5K MRR by WebSummit.
+- [Sales Partner Kit](gtm/ref_sales_partner_kit.md) — pointer to `docs/sales/sales-partner-kit.md`: 17-section EN kit for commission B2B partner (pitch, ICP, templates, objections, 30-day plan)
+
+## Legal
+
+- [Legal — Delaware C-corp decision 2026-06](legal/legal_entity_decision_2026_06.md) — Delaware via Stripe Atlas (rejected Portugal Lda): SF-aligned, **best case $1.5-2.5K Y1 + $1.7-2.6K/yr Y2+ ≈ $140-220/mo** (verified 2026-06-03), $8-30K realistic credit cash-impact, Anthropic standard ONE-SHOT $300-1,300 solo, Anthology Fund separate, ITIN 7-11wk bottleneck, Form 5472 $25K penalty, PT CFC likely not triggered (verify), Jun 7-21 + Mar 1/Mar 15 2027 hard deadlines
+- [Legal — Execution plan checklist 2026-06](legal/legal_execution_plan_2026_06.md) — 7-phase Delaware C-corp execution guide. **🟡 PHASE C ACTIVE 2026-06-05** (Atlas submitted Jun 5, EIN expected Jul 1-10). 10M/9M/1M structure, 4yr/1yr/double-trigger, IP contribution, no SSN/ITIN (using PT NIF strategy). EIN = 100% Atlas-managed, NO action from founder. ITIN DEFERRED. IFICI confirmed NOT eligible. Still pending: A3d social handles claim. A1 PT advisor visit OPTIONAL.
+- [Legal — Payments implementation 2026-06](legal/legal_payments_implementation_2026_06.md) — Mercury + Stripe stack for EU + US B2B SaaS invoicing. EU reverse-charge VAT mechanics + W-8BEN-E, US sales-tax nexus thresholds ($100K/state), invoice template requirements, tier-specific flow (Team self-serve / Business invoiced / Enterprise wired). Use Phase 3 Sept 7+ when first customer signs.
+
+## Process
+
+### Workflow & collaboration — Claude's operating system
+
+- **[Claude orchestration (READ FIRST)](process/feedback_claude_orchestration.md)** — top-level operating rule: session lifecycle, decision framework (act vs surface vs ask), persona routing (which expert lens for which problem), verification rigor tiers, context discipline. All other rules subordinate to this for HOW to behave.
+- [Subagent strategy](process/feedback_subagent_strategy.md) — when to spawn what (Explore / Plan / general-purpose / claude-code-guide), parallelism rules, prompt quality, never delegate understanding
+- [GTM execution](process/feedback_gtm_execution.md) — Claude as GTM partner not just eng: auto-update `people/`, capture voice, log competitors, write GTM ADRs, pipeline state transitions, never silently send customer-visible content
+- [Knowledge graph maintenance](process/feedback_knowledge_graph_maintenance.md) — memory hygiene: continuous (per-write), weekly, monthly. Broken-link check script. Contradiction detection. Forward-ref discipline.
+- **Skill: `/standup`** — end-of-day ritual (DONE log update, learnings capture, tomorrow's top-3 with dependency-aware ordering, optional one-line journal). Defined in `~/.claude/skills/standup/SKILL.md`; uses `~/.claude/projects/-Users-vozinkovskyi-dev-antatlas/scripts/standup_data.sh`.
+- [Workflow charter](process/feedback_workflow_charter.md) — plan mode default · subagent strategy · verification before done · demand elegance · autonomous bug fixing · task mgmt · core principles
+- [Post-task protocol](process/feedback_post_task_protocol.md) — after every task: run tests, add tests, typecheck, verify trust model, summarize, stop. Never auto-advance.
+- [Backlog system rules](process/feedback_backlog_system.md) — when user discusses work, update `backlog/`. Schema, transitions, cross-linking, never invent items.
+- [ADR for every architectural decision](process/feedback_adr_decisions.md) — record design / trade-off decisions as `tasks/adr-NNN-{slug}.md`. Status / Context / Decision / Consequences / Alternatives.
+- [Investigations & features in docs/](process/feedback_investigation_docs.md) — investigations → `docs/investigations/`, features → `docs/features/`. Separate from ADRs (decision-focused) and tasks/ (work tracking).
+
+### Engineering principles (Principal-tier — non-negotiable)
+
+- [Multi-tenancy invariants](process/feedback_multi_tenancy_invariants.md) — `orgId` discipline at every layer: schema, query, index, log, test. One forgotten clause = cross-tenant leak. 34/42 models multi-tenant today.
+- [Async job correctness](process/feedback_async_job_correctness.md) — BullMQ: idempotency, bounded fan-out, dedup keys, dead-letter visibility, schema-versioned payloads. Every job runnable 3× safely.
+- [LLM cost discipline](process/feedback_llm_cost_discipline.md) — `modelForRole` mandatory, prompt caching mandatory, token accounting per call, per-feature budgets, never call LLM in loops. Pricing depends on this.
+- [Type safety at boundaries](process/feedback_type_safety_boundaries.md) — Zod schemas in `packages/shared/src/schemas/` for every process/trust boundary. Job payloads, webhooks, env, external APIs. Never raw Prisma in API responses.
+- [Observability baseline](process/feedback_observability_baseline.md) — every request + every job logs with structured fields. orgId/requestId/jobId always. Strict redaction (no doc bodies, no tokens). API has 0 logger calls today — fix.
+- [Security boundaries](process/feedback_security_boundaries.md) — webhook sig verification first, OAuth scope minimization, encryption-at-rest, no untrusted HTML, outbound allowlist, audit log for sensitive actions.
+- [Schema migration discipline](process/feedback_schema_migration_discipline.md) — expand→migrate→contract for any destructive change. Backfills run as jobs, not in migrations. Every migration reviewed for prod lock behavior. Forward-only.
+- [Test strategy](process/feedback_test_strategy.md) — integration > unit for data paths. Real Postgres + Redis. Two-org tests for multi-tenancy. Golden tests for LLM. NEVER mock the database. Failing tests block merge.
+- [Always follow SOLID + DRY](process/feedback_solid.md) — concrete AntAtlas examples: `modelForRole` (DIP), `docProviders/` (OCP), `packages/shared/` (DRY). Bar is reachable; drift is the risk.
+
+### Code-level rules
+
+- [No hardcoded IDs](process/feedback_no_hardcoding.md) — never paste UUIDs/proposal IDs/env-specific values into code or throwaway scripts; query dynamically (latest-failed, most-recent, argv)
+- [Delay auto-close when watching optimistic state](process/feedback_optimistic_watcher_delay.md) — auto-close UI tied to optimistic cache must lag the state change by ~700ms so the user registers the visual transition
+
+### Dev environment
+
+- [Restart BOTH on commit](process/feedback_restart_both_on_commit.md) — after any HEAD-moving antatlas-api commit, restart api AND worker; otherwise dashboard shows "Updates may be delayed" pill
+- [Orphan process hygiene](process/feedback_orphan_process_hygiene.md) — always use `pnpm dev:restart`, not `kill $(cat .pids/*.pid)`. Orphan workers from old sessions silently consume half the BullMQ jobs and mask fixes
+
+## Ops
+
+- [OAuth setup TODO](ops/todo_oauth_setup.md) — GitHub App and Confluence OAuth callback URLs need to be configured (mocked in OnboardingPage)
+
+## Backlog
+
+The single source of truth for work. Entry point: **[[backlog/BACKLOG|BACKLOG]]**. Conventions: [[process/feedback_backlog_system|backlog system rules]].
+
+- [BACKLOG](backlog/BACKLOG.md) — active dashboard
+- [INBOX](backlog/INBOX.md) — capture-first
+- [DONE](backlog/DONE.md) — chronological log
+- [RISKS](backlog/RISKS.md) — risk register
+- [RECURRING](backlog/RECURRING.md) — weekly/monthly rituals
+- Items: `backlog/items/ATL-NNN-*.md` (5 epics ATL-001…005 seeded from roadmap phases, 8 stories ATL-006…013 from current state)
+
+## People
+
+_Empty — populated as pilot/sales/raise conversations begin (per [roadmap](gtm/project_roadmap_to_paid_2026_06.md) First Contact phase, Jun 22+)._
