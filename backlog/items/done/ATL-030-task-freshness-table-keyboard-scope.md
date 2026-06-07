@@ -1,13 +1,15 @@
 ---
 id: ATL-030
 type: task
-status: todo
+status: done
 priority: p3
 area: eng
 parent: none
 created: 2026-06-07
 updated: 2026-06-07
+completed: 2026-06-07
 estimate: S
+shippedAs: "antatlas-app 7f29cd2 — j/k keyboard listener scoped from document to FreshnessTable's outer surface element (tabIndex=-1 + auto-focus on mount when nothing else has focus). Sibling pages mounted in the same SPA can no longer have their keydowns stolen because element-scoped listeners only receive events from descendants. 5 new tests guard: tabIndex render, defensive auto-focus (skip when input already focused), sibling-keydown does NOT move row, surface-scoped keydown DOES move row."
 ---
 
 # ATL-030 — Scope `FreshnessTable` keyboard handler to active page

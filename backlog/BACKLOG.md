@@ -10,7 +10,7 @@ Synced with [[project_roadmap_to_paid_2026_06|roadmap]] (5 phases, 22 weeks, tar
   - `items/done/ATL-NNN-<type>-<slug>.md` — completed (status: `done` · `cancelled`)
   - On status change to `done`: update frontmatter (`status: done`, `completed: YYYY-MM-DD`) **and** `mv` the file into `items/done/`. Wikilinks `[[ATL-NNN-...]]` resolve by basename across folders so links survive the move.
 - **This file** is the dashboard — hand-maintained, shows current state.
-- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-045**.
+- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-046**.
 - **Status**: `todo` · `in-progress` · `blocked` · `done` · `cancelled`.
 - **Priority**: `p0` (drop everything) · `p1` (this week) · `p2` (this month) · `p3` (eventually).
 - **Area**: `eng` · `product` · `gtm` · `legal` · `ops` · `fundraising`.
@@ -37,6 +37,7 @@ _(WIP limit: 3)_
 | ID | Title | Area | Priority | Epic |
 |---|---|---|---|---|
 | [[ATL-015-story-job-dedup-keys\|ATL-015]] | Job dedup keys (deterministic `jobId` on every `.add()`) | eng | p1 | ATL-001 |
+| [[ATL-045-story-freshness-timeline-ui\|ATL-045]] | Freshness transition timeline UI on DetailPanel (backend already shipped) | eng | p3 | — |
 | [[ATL-016-story-zod-schema-scaffolding\|ATL-016]] | Zod schema scaffolding at process/trust boundaries | eng | p2 | ATL-001 |
 | [[ATL-022-story-postgres-rls-rollout\|ATL-022]] | Postgres RLS rollout (MCP-relevant tables, Phase 1) — prereq for MCP defense-in-depth | eng | p1 | ATL-001 |
 | [[ATL-017-story-mcp-package-scaffold\|ATL-017]] | Scaffold `packages/mcp` (HTTP/SSE + stdio, wildcard DNS+cert, no tools) | eng | p1 | ATL-001 |
@@ -63,12 +64,6 @@ Two skill-generated backlogs (`freshness-table.md` 2026-04-30 + `claude-automati
 
 | ID | Title | Area | Priority |
 |---|---|---|---|
-| [[ATL-028-story-freshness-db-triage-state\|ATL-028]] | DB-backed triage state for every doc | eng | p2 |
-| [[ATL-030-task-freshness-table-keyboard-scope\|ATL-030]] | Scope `FreshnessTable` keyboard handler to active page | eng | p3 |
-| [[ATL-031-task-doc-code-match-1to1-audit\|ATL-031]] | Audit `DocCodeMatch` 1:1 invariant | eng | p3 |
-| [[ATL-032-story-freshness-url-state-persistence\|ATL-032]] | Persist filter/sort state in URL | eng | p3 |
-| [[ATL-033-task-freshness-priority-thresholds\|ATL-033]] | Calibrate `computePriority` thresholds | eng | p3 |
-| [[ATL-034-story-freshness-event-state-log\|ATL-034]] | `FreshnessEvent` / state-transition log | eng | p3 |
 
 **Claude automation / hooks / hygiene** (source: rule-system Principal review + hooks buildout)
 
@@ -94,6 +89,12 @@ Two skill-generated backlogs (`freshness-table.md` 2026-04-30 + `claude-automati
 - 2026-06-07 — [[ATL-026-story-freshness-table-pagination|ATL-026]] — Truncation banner: "Showing X of N" when server returns more pages than the hardcoded fetch (antatlas-app `3614a79`)
 - 2026-06-07 — [[ATL-027-task-freshness-empty-state-fallback|ATL-027]] — Empty-state split: genuine-empty (onboarding hint) vs filtered-empty (Clear escape hatch) (antatlas-app `2199152`)
 - 2026-06-07 — [[ATL-029-task-freshness-relative-time-client-clock|ATL-029]] — Skew-resistant `formatRelative`: drop Today/Yesterday day-labels; hours <24h, absolute date ≥24h (antatlas-app `65ae778`)
+- 2026-06-07 — [[ATL-030-task-freshness-table-keyboard-scope|ATL-030]] — Scope j/k handler to surface element; auto-focus on mount (antatlas-app `7f29cd2`)
+- 2026-06-07 — [[ATL-031-task-doc-code-match-1to1-audit|ATL-031]] — Audit: schema `@@unique([orgId, docSourceId])` already enforces 1:1; `findFirst` documented as defensive scaffolding (antatlas-api `ab14ca9`)
+- 2026-06-07 — [[ATL-032-story-freshness-url-state-persistence|ATL-032]] — Filter/sort/search round-trip through URL; foreign params (matchId) preserved (antatlas-app `3602263`)
+- 2026-06-07 — [[ATL-033-task-freshness-priority-thresholds|ATL-033]] — Doc-only: priority threshold rationale + recalibration trigger comment (antatlas-app `34f9c3d`)
+- 2026-06-07 — [[ATL-034-story-freshness-event-state-log|ATL-034]] — Audit close: backend (DocFreshnessStateTransition + worker write) already in place; UI timeline split to [[ATL-045-story-freshness-timeline-ui|ATL-045]]
+- 2026-06-07 — [[ATL-028-story-freshness-db-triage-state|ATL-028]] — Deep audit: original DoD was speculative; `useReviewState` writer had zero consumers. Deleted dead infra instead of building DB column for non-existent UI (antatlas-app `7b4fdf6`)
 
 _(see [[DONE]] for full log)_
 

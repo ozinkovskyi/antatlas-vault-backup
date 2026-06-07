@@ -1,13 +1,15 @@
 ---
 id: ATL-044
 type: task
-status: todo
+status: done
 priority: p2
 area: eng
 parent: ATL-001
 created: 2026-06-07
 updated: 2026-06-07
+completed: 2026-06-07
 estimate: S
+shippedAs: "antatlas-api ecdc4e8 — packages/api/src/__tests__/e2e/onboarding-flow.test.ts — chained user-journey E2E: create org → install URL → github callback → confluence auth-url → confluence callback → freshness refresh via Fastify inject(); asserts A4 attribution on both connections + token encryption-at-rest + INGEST_CONFLUENCE + INGEST_REPOS enqueued. Full API suite 670/670 green."
 ---
 
 # ATL-044 — OAuth E2E regression test (fresh user → install → connect → ingest)

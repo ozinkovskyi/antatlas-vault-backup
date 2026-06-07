@@ -62,6 +62,8 @@ If a memory genuinely spans two domains, put it where its **primary action** liv
 - [Backlog system rules](process/feedback_backlog_system.md) — when user discusses work, update `backlog/`. Schema, transitions, cross-linking, never invent items.
 - [ADR for every architectural decision](process/feedback_adr_decisions.md) — record design / trade-off decisions as `tasks/adr-NNN-{slug}.md`. Status / Context / Decision / Consequences / Alternatives.
 - [Investigations & features in docs/](process/feedback_investigation_docs.md) — investigations → `docs/investigations/`, features → `docs/features/`. Separate from ADRs (decision-focused) and tasks/ (work tracking).
+- [Pre-build relevance audit](process/feedback_pre_build_relevance_audit.md) — before building infra to satisfy a DoD that blames existing storage/state, grep the writers. Zero consumers = failure mode can't fire = deletion may be the answer (ATL-028 finding).
+- [Schema-vs-code audit](process/feedback_schema_vs_code_audit.md) — when a DoD targets defensive code, check if schema (or sibling system layer) already enforces the invariant. If yes, code-comment + audit-SQL beats cascading refactor. Same pattern catches DoDs whose backend half was already shipped (ATL-031, ATL-034 findings).
 
 ### Engineering principles (Principal-tier — non-negotiable)
 
