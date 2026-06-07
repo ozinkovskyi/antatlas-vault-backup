@@ -63,10 +63,7 @@ Two skill-generated backlogs (`freshness-table.md` 2026-04-30 + `claude-automati
 
 | ID | Title | Area | Priority |
 |---|---|---|---|
-| [[ATL-026-story-freshness-table-pagination\|ATL-026]] | Truncation banner / pagination past 100 rows | eng | p2 |
-| [[ATL-027-task-freshness-empty-state-fallback\|ATL-027]] | Default-filter empty-state safety net | product | p2 |
 | [[ATL-028-story-freshness-db-triage-state\|ATL-028]] | DB-backed triage state for every doc | eng | p2 |
-| [[ATL-029-task-freshness-relative-time-client-clock\|ATL-029]] | Drop client-clock dependency in `formatRelative` | eng | p3 |
 | [[ATL-030-task-freshness-table-keyboard-scope\|ATL-030]] | Scope `FreshnessTable` keyboard handler to active page | eng | p3 |
 | [[ATL-031-task-doc-code-match-1to1-audit\|ATL-031]] | Audit `DocCodeMatch` 1:1 invariant | eng | p3 |
 | [[ATL-032-story-freshness-url-state-persistence\|ATL-032]] | Persist filter/sort state in URL | eng | p3 |
@@ -94,6 +91,9 @@ Two skill-generated backlogs (`freshness-table.md` 2026-04-30 + `claude-automati
 - 2026-06-07 — [[ATL-007-story-oauth-callbacks|ATL-007]] — OAuth callbacks shipped (real-system verification; E2E test split to [[ATL-044-task-oauth-e2e-test|ATL-044]])
 - 2026-06-07 — [[ATL-044-task-oauth-e2e-test|ATL-044]] — OAuth E2E test landed (antatlas-api `ecdc4e8`, 670/670 api suite green)
 - 2026-06-07 — [[ATL-037-story-obsidian-vault-backup-cron|ATL-037]] — Vault backup cron live (private repo + hourly cron + verified smoke test). Risk-3 → Risk-1
+- 2026-06-07 — [[ATL-026-story-freshness-table-pagination|ATL-026]] — Truncation banner: "Showing X of N" when server returns more pages than the hardcoded fetch (antatlas-app `3614a79`)
+- 2026-06-07 — [[ATL-027-task-freshness-empty-state-fallback|ATL-027]] — Empty-state split: genuine-empty (onboarding hint) vs filtered-empty (Clear escape hatch) (antatlas-app `2199152`)
+- 2026-06-07 — [[ATL-029-task-freshness-relative-time-client-clock|ATL-029]] — Skew-resistant `formatRelative`: drop Today/Yesterday day-labels; hours <24h, absolute date ≥24h (antatlas-app `65ae778`)
 
 _(see [[DONE]] for full log)_
 

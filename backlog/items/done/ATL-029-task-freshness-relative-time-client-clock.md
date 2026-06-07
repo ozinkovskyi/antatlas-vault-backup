@@ -1,13 +1,15 @@
 ---
 id: ATL-029
 type: task
-status: todo
+status: done
 priority: p3
 area: eng
 parent: none
 created: 2026-06-07
 updated: 2026-06-07
+completed: 2026-06-07
 estimate: S
+shippedAs: "antatlas-app 65ae778 — formatRelative dropped 'Today/Yesterday/Xd ago/Xw ago' (day-based, client-clock-skew-sensitive). New shape: <1min='just now', <1h='Xm ago', <24h='Xh ago', ≥24h=absolute date (with year when prior calendar year). Exported with optional `now` arg for deterministic testing. 8 new tests inject deterministic `now` and assert: minute/hour boundaries, no Today/Yesterday labels ever, year-shown rule, future-date guard, skew-stability guard. Full app suite 925 pass / 2 pre-existing fail; typecheck clean. NOTE: two other formatRelative copies exist (UsagePanel already takes `now`, RetentionPanel does not) — out of scope for this task."
 ---
 
 # ATL-029 — Drop client-clock dependency in `formatRelative`
