@@ -1,13 +1,14 @@
 ---
 id: ATL-037
 type: story
-status: todo
+status: in-progress
 priority: p1
 area: ops
 parent: none
 created: 2026-06-07
 updated: 2026-06-07
 estimate: S
+partialShippedAs: "Engineering complete (2026-06-07): scripts/backup.sh (hourly cron entry, idempotent, fails-closed when no origin), .gitignore (OS noise + Obsidian workspace state), git init in vault, 95 files in initial commit, scripts/setup-backup.md runbook + encryption-at-rest decision. Pending user-action: (1) gh repo create antatlas-vault-backup --private, (2) git remote add origin + push -u origin main, (3) crontab -e + add hourly line, (4) verify via vault edit + 1h wait. After user-action complete, move to done."
 ---
 
 # ATL-037 — Auto-commit + push `~/Obsidian/antatlas/` to private backup repo

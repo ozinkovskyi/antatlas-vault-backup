@@ -31,6 +31,7 @@ _(WIP limit: 3)_
 |---|---|---|---|---|
 | [[ATL-006-story-phase-c-ein-bank-stripe\|ATL-006]] | Complete Phase C — EIN + Mercury + Stripe | legal | p1 | in-progress (EIN ETA Jul 1-10, Atlas-managed) |
 | [[ATL-014-story-api-observability\|ATL-014]] | Wire API observability (foundation shipped 2026-06-07 — 16/19 sites + worker reader + ESLint guard + 5 high-value handler logs remain) | eng | p1 | in-progress |
+| [[ATL-037-story-obsidian-vault-backup-cron\|ATL-037]] | Vault backup cron (engineering complete 2026-06-07 — pending user gh-create + remote + cron-install) | ops | p1 | in-progress |
 
 ## Up Next (queued, this week / next)
 
