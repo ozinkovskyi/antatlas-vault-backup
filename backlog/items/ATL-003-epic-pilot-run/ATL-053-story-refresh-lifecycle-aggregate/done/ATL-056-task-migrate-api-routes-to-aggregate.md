@@ -1,14 +1,16 @@
 ---
 id: ATL-056
 type: task
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-053
 created: 2026-06-08
 updated: 2026-06-08
 target: 2026-07-15
+completed: 2026-06-08
 estimate: M
+shippedAs: "Migrated POST /freshness/refresh + POST /freshness/refresh/cancel to RefreshLifecycle. Cancel route: 65+ lines → 36 lines (route body only ~25); 4 outcomes (cancel_requested|reconciled|already_requested|noop) routed from aggregate. Refresh route: 115-line atomic-claim+TTL-takeover+dedup logic → RefreshLifecycle.start({orgId, scope:'org'}); AlreadyRunningError catch → 200 + already_running. ConfluenceConnection.update kept for worker-clear (ATL-057 removes worker reads/writes; ATL-058 drops columns). syncJobId from RefreshLifecycle forwarded to INGEST_REPOS payload. lib/refreshLifecycle.ts singleton mirrors lib/prisma.ts pattern. Tests rewritten: refreshLifecycle hoisted mock, route tests assert aggregate outcomes (not direct prisma calls); existing prisma-level zombie/reconcile tests moved into aggregate unit tests (ATL-055). file changed: 74 insertions, 123 deletions. Status reads + 6 minor kickoff routes (post-OAuth, settings/repos resync) DEFERRED to ATL-058 cleanup — they don't have the atomic-claim risk, just enqueue. 664 api + 868 worker + 71 shared = green."
 ---
 
 # ATL-056 — Migrate API routes to RefreshLifecycle

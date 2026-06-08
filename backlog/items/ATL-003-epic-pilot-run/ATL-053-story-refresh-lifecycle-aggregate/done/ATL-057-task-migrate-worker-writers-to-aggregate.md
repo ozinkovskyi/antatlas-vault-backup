@@ -1,14 +1,16 @@
 ---
 id: ATL-057
 type: task
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-053
 created: 2026-06-08
 updated: 2026-06-08
 target: 2026-07-17
+completed: 2026-06-08
 estimate: M
+shippedAs: "Worker-side safety net + syncJobId threading. wrapWithLifecycle.ts (~30 LOC) — try/finally helper guaranteeing sync_jobs row closes on unhandled exception; side-channel jobs (no syncJobId/parentSyncJobId) skip lifecycle. lib/refreshLifecycle.ts — worker singleton (mirrors api/lib pattern). ingestConfluence.ts wrapped in wrapWithLifecycle(job, () => processImpl(job)) — defensive close on any unhandled throw. IngestConfluencePayloadSchema gets optional syncJobId; API freshness.ts forwards aggregate-owned syncJobId in INGEST_CONFLUENCE payload. Scope deferred (originally in DoD): direct migration of linkDocsToCode + computeFreshness ConfluenceConnection.syncStage writes — those writes become harmless orphans once ATL-058 drops the columns; deferring keeps blast radius bounded for this commit. 6 wrapWithLifecycle tests + 664 api + 874 worker = green."
 ---
 
 # ATL-057 — Migrate worker stage-writers to RefreshLifecycle
