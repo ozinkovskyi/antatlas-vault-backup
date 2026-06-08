@@ -6,15 +6,17 @@ Format: `- YYYY-MM-DD — ATL-NNN — Title — (one-line outcome)`.
 
 When marking an item `done`:
 1. Update its frontmatter `status: done` + `completed: YYYY-MM-DD`.
-2. **Move the item file from `backlog/items/todo/` to `backlog/items/done/`** (2026-06-07 reorg — items live in subdirs by status).
-3. Append a line here.
-4. Remove from [[BACKLOG]] "In Progress" / "Up Next".
-5. If it produced a lesson, save a `feedback_*` memory in `process/`.
+2. **DO NOT move the file** (2026-06-08 reorg — items live in epic-dir/story-dir/task-file hierarchy; status is frontmatter-only).
+3. Cascade-check: if this was a task, are all sibling tasks done? Close the story. If all stories closed, mv the epic dir to `archive/` and close the epic.
+4. Append a line here.
+5. Remove from [[BACKLOG]] "In Progress" / "Up Next" / "Blocked".
+6. If it produced a lesson, save a `feedback_*` memory in `process/`.
 
 ## 2026
 
 ### Q2
 
+- 2026-06-08 — (reorg) — Backlog restructured into **epic > story > task hierarchy**. `items/{todo,in-progress,done}/` flat-status split (just landed 2026-06-07 + 2026-06-08) replaced by `items/ATL-NNN-epic-<slug>/ATL-MMM-story-<slug>/ATL-PPP-task-<slug>.md`. Status now lives in frontmatter only — no more file mv on status change. `standup_data.sh` walks recursively + reports cascade-close candidates. Migration handled 45 items, promoted 10 orphan `type:task` items to `type:story` (strict hierarchy), nested ATL-044 under ATL-007 (its semantic parent). ATL-014 atomized into 4 explicit tasks (ATL-046-049); ATL-006 atomized into 3 tasks (ATL-050-052; EIN waiting → Mercury blocked → Stripe blocked chain). `archive/` empty until first whole-epic close. Convention now in [[process/feedback_backlog_system]] §"Item filesystem layout — hierarchy".
 - 2026-06-08 — ATL-009 — Engine Redesign Closeout (C.1/C.2/C.3) — AUDIT CLOSE. Series-relevance scrub for Pre-flight exit gate revealed all three prod-cutover items had already shipped on main: C.1 `b251217` squashed 13 incremental engine_redesign migrations into `20260504130000_engine_redesign_squash` (+ merge runbook); C.2 `2980191` ConfluencePage fingerprint backfill script + runbook; C.3 `0589e1f` retention reaper dry-run + Slack ops summary. Verified: all three commits reachable from main; schema has `structuralFingerprint Json?` and no `content` column; `RepoChangeEvent` + `withEphemeralFetch` keystones present. Sibling ATL-008 (B.1/B.2 — Atlassian-scope-gated) demoted p2 → p3 and re-parented to ATL-002 same day (no longer Pre-flight gate; trigger = first Confluence-paid customer feels manual-setup friction). Same audit-find pattern as ATL-031/ATL-034 (per [[feedback_schema_vs_code_audit]]).
 - 2026-06-07 — (migration) — Reconciled two skill-managed backlogs (`freshness-table.md` 2026-04-30, `claude-automation-setup.md` 2026-06-07) into ATL-024…ATL-043. Closes B-9 of `claude-automation-setup.md` ("Reconcile two parallel backlog systems"). Source files tombstoned with forwarding pointers.
 - 2026-06-07 — ATL-024 — Render `unknown` freshness state in the UI — shipped as antatlas-app `1743f19`. Track-B `state="unknown"` rows now render an explicit "Unknown" badge with reason tooltip instead of falling through to a misleading Track-A "Fresh" calendar bucket. Added Status filter chip (5th in the filter bar). 9 unit tests cover badge render, filter, hook passthrough.

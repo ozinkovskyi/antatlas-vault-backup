@@ -14,7 +14,7 @@ When saving a new memory, route by topic:
 | `process/` | Feedback rules — how to work, when to verify, what not to do (all `feedback_*` memories) |
 | `ops/` | Operational TODOs, config-to-do, time-bound action items |
 | `people/` | Humans in the funnel — design partners, prospects, advisors, investors. One file per person (`person_<firstname>_<lastname>.md` or `person_<handle>.md`). Frontmatter: role, source, status, last-contact. Narrative beats fields. |
-| `backlog/` | THE work backlog (epics/stories/tasks, ID `ATL-NNN`). Convention in [[process/feedback_backlog_system]]. Update on every work-related conversation. Item files live in `items/{todo,in-progress,done}/` (three-way split since 2026-06-08). |
+| `backlog/` | THE work backlog (epics/stories/tasks, ID `ATL-NNN`). Convention in [[process/feedback_backlog_system]]. Update on every work-related conversation. Items live in a hierarchy: `items/ATL-NNN-epic-<slug>/ATL-MMM-story-<slug>/ATL-PPP-task-<slug>.md` (since 2026-06-08). Status in frontmatter only; cascade close: tasks-done → story-done → epic-done → mv to `archive/`. |
 | `sprints/` | One sprint = one roadmap phase. `sprints/current/` holds the active sprint file; `sprints/past/` archives shipped ones. Sprint file = Goals + In-sprint items (by track) + Exit gate + Retro. Convention in [[process/feedback_backlog_system]]. |
 
 If a memory genuinely spans two domains, put it where its **primary action** lives, link from the other.
@@ -58,6 +58,7 @@ If a memory genuinely spans two domains, put it where its **primary action** liv
 - [GTM execution](process/feedback_gtm_execution.md) — Claude as GTM partner not just eng: auto-update `people/`, capture voice, log competitors, write GTM ADRs, pipeline state transitions, never silently send customer-visible content
 - [Knowledge graph maintenance](process/feedback_knowledge_graph_maintenance.md) — memory hygiene: continuous (per-write), weekly, monthly. Broken-link check script. Contradiction detection. Forward-ref discipline.
 - **Skill: `/standup`** — end-of-day ritual (DONE log update, learnings capture, tomorrow's top-3 with dependency-aware ordering, optional one-line journal). Defined in `~/.claude/skills/standup/SKILL.md`; uses `~/.claude/projects/-Users-vozinkovskyi-dev-antatlas/scripts/standup_data.sh`.
+- **Skill: `/backlog-audit`** — weekly hygiene sweep (added 2026-06-08). Surfaces stale in-progress, cascade-close candidates (story + epic), broken wikilinks, hierarchy mismatch, WIP discipline, DONE.md sync gaps. Read-only by default; mutations batched and require explicit user yes per category. Defined in `~/.claude/skills/backlog-audit/SKILL.md`; uses `~/.claude/projects/-Users-vozinkovskyi-dev-antatlas/scripts/backlog_audit.sh`.
 - [Workflow charter](process/feedback_workflow_charter.md) — plan mode default · subagent strategy · verification before done · demand elegance · autonomous bug fixing · task mgmt · core principles
 - [Post-task protocol](process/feedback_post_task_protocol.md) — after every task: run tests, add tests, typecheck, verify trust model, summarize, stop. Never auto-advance.
 - [Backlog system rules](process/feedback_backlog_system.md) — when user discusses work, update `backlog/`. Schema, transitions, cross-linking, never invent items.
@@ -101,7 +102,7 @@ The single source of truth for work. Entry point: **[[backlog/BACKLOG|BACKLOG]]*
 - [DONE](backlog/DONE.md) — chronological log
 - [RISKS](backlog/RISKS.md) — risk register
 - [RECURRING](backlog/RECURRING.md) — weekly/monthly rituals
-- Items: `backlog/items/{todo,in-progress,done}/ATL-NNN-*.md` (three-way split since 2026-06-08; 5 epics ATL-001…005, stories ATL-006…045)
+- Items: `backlog/items/ATL-NNN-epic-<slug>/ATL-MMM-story-<slug>/ATL-PPP-task-<slug>.md` (hierarchy since 2026-06-08; 5 epics ATL-001…005, stories+tasks ATL-006…052, archive/ for fully-done epics)
 
 ## Sprints
 
