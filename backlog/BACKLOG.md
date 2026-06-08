@@ -5,27 +5,29 @@ Synced with [[project_roadmap_to_paid_2026_06|roadmap]] (5 phases, 22 weeks, tar
 
 ## How this works
 
-- **Hierarchy** (since 2026-06-08 reorg — replaces the prior `items/{todo,in-progress,done}/` flat-status split):
+- **Hierarchy** (2026-06-08 reorg + same-day `done/` refinement — active backlog shows only live work):
   ```
   items/
-  ├── ATL-001-epic-pre-flight/
+  ├── ATL-001-epic-pre-flight/                  ← active epic
   │   ├── ATL-001-epic-pre-flight.md
-  │   ├── ATL-006-story-phase-c-ein-bank-stripe/
+  │   ├── ATL-006-story-phase-c-ein-bank-stripe/ ← active story
   │   │   ├── ATL-006-story-phase-c-ein-bank-stripe.md
   │   │   ├── ATL-050-task-ein-receive-from-atlas.md
+  │   │   └── done/                              ← done tasks under an active story
+  │   ├── done/                                  ← done stories under an active epic
+  │   │   ├── ATL-007-story-oauth-callbacks/    (story-dir moved here in full)
+  │   │   ├── ATL-014-story-api-observability/
   │   │   └── ...
-  │   ├── ATL-007-story-oauth-callbacks/
-  │   │   ├── ATL-007-story-oauth-callbacks.md
-  │   │   └── ATL-044-task-oauth-e2e-test.md
   │   └── ...
-  ├── ATL-002-epic-first-contact/ ...
-  └── archive/                      ← fully-done epics move here as a whole dir
+  ├── ATL-002-epic-first-contact/                ← future epics (still todo)
+  └── archive/                                    ← fully-done EPICS (whole-phase close)
   ```
-  - **Epic** = directory containing story-dirs + its own `_epic_.md` (named `ATL-NNN-epic-<slug>.md` for wikilink stability)
-  - **Story** = directory containing task files + its own story `.md` file
-  - **Task** = leaf file inside its parent story dir (or directly inside an epic dir if no story makes sense)
-- **Status lives in frontmatter** (`status: todo | in-progress | blocked | done | cancelled`) — NOT in the directory path. Filesystem is hierarchy; status is a queryable attribute.
-- **Cascade close**: when all tasks in a story are `done` → close the story. When all stories in an epic are `done` → close the epic (move its whole dir to `archive/`). `standup_data.sh` surfaces "cascade-close candidates" automatically.
+  - **Epic** = directory containing story-dirs + an `ATL-NNN-epic-<slug>.md` file.
+  - **Story** = directory containing task files + an `ATL-NNN-story-<slug>.md` file.
+  - **Task** = leaf file inside its parent story dir (or directly inside an epic dir if no story makes sense).
+  - **Two-tier archival** — `done/` for child-level cleanup within an active parent; `archive/` only at top level for whole-epic close. Keeps active dir listings showing only live work.
+- **Status lives in frontmatter** (`status: todo | in-progress | blocked | done | cancelled`) AND mirrored on disk by location (done → moved to `done/` at the appropriate level).
+- **Cascade close + move**: when a task is `done` → mv to `<story-dir>/done/`. When all tasks under a story are done → close + mv story to `<epic-dir>/done/`. When all stories under an epic are done → mv epic to top-level `archive/`. `standup_data.sh` + `backlog_audit.sh` surface cascade candidates automatically and exclude both `archive/` AND `done/` from scans.
 - **Wikilinks** resolve by basename across the tree — `[[ATL-014-story-api-observability]]` finds the file regardless of how deep it's nested. Short form `[[ATL-014]]` also works as long as the prefix is unique.
 - **Sprints** live in [[sprints]]: one file per phase under `sprints/current/`, rotated to `sprints/past/` on exit. One sprint = one roadmap phase. Current: [[pre-flight-2026-06-01_2026-06-21]].
 - **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-053**.
@@ -48,7 +50,6 @@ _(WIP limit: 3 stories+tasks, epics excluded)_
 |---|---|---|---|---|
 | [[ATL-006-story-phase-c-ein-bank-stripe\|ATL-006]] | Phase C — EIN + Mercury + Stripe (story) | legal | p1 | in-progress (EIN ETA Jul 1-10, Atlas-managed) |
 | [[ATL-050-task-ein-receive-from-atlas\|ATL-050]] | └─ Receive EIN from IRS via Stripe Atlas | legal | p1 | in-progress (waiting) |
-| [[ATL-015-story-job-dedup-keys\|ATL-015]] | Job dedup keys (deterministic jobId on every `.add()`) | eng | p1 | in-progress |
 
 ## Up Next (this week — sprint scope)
 
@@ -58,7 +59,6 @@ Pre-flight focus — see [[pre-flight-2026-06-01_2026-06-21]] for full sprint pl
 |---|---|---|---|
 | [[ATL-022-story-postgres-rls-rollout\|ATL-022]] | Postgres RLS rollout — MCP-relevant tables | eng | p1 |
 | [[ATL-010-story-icp-prospect-list\|ATL-010]] | Build ICP-targeted prospect list of 30 | gtm | p1 |
-| [[ATL-016-story-zod-schema-scaffolding\|ATL-016]] | Zod schemas at process/trust boundaries | eng | p2 |
 
 ## Stretch / at-risk this sprint
 
@@ -95,6 +95,8 @@ MCP stack — ambitious for 13 remaining days. Likely candidate for slip into [[
 
 ## Recently Done
 
+- 2026-06-08 — **[[ATL-016-story-zod-schema-scaffolding|ATL-016]]** — Zod Schemas at Top-3 Boundaries. 16 job-payload schemas + 4 GitHub webhook schemas + Confluence webhook schema + Anthropic response schema (discriminated union on content-block type). Deleted `types/jobs.ts` — payload types now `z.infer<typeof S>`. `Schema.parse()` wired at 16 worker handlers + 4 webhook event handlers + Confluence webhook + Anthropic client. 47 schema unit tests; 667+868 consumer tests stay green. Anthropic drift → drafter abstain (no silent `""` writes). Pre-flight exit gate ✅.
+- 2026-06-08 — **[[ATL-015-story-job-dedup-keys|ATL-015]]** — Job Dedup Keys. `deriveJobId` discriminated-union helper (19 job classes) + 37-callsite migration + 24h dedup retention + lock-busy `:retry${N}` interaction. Closes GitHub-retry / double-click / restart-mid-chain duplicate-job classes before pilot. 1535 tests stay green; Pre-flight exit gate ✅.
 - 2026-06-08 — **[[ATL-014-story-api-observability|ATL-014]] STORY CASCADE-CLOSED** — API Observability. All 4 child tasks (046+047+048+049) done same day; producer + consumer halves shipped + structurally enforced at lint time; Pre-flight exit gate ✅.
 - 2026-06-08 — [[ATL-049-task-handler-action-logs|ATL-049]] — 5 explicit action logs (org.create / repo.refresh / freshness.refresh / proposal.approve+dismiss / webhook.github.received). 667/667 api tests stay green.
 - 2026-06-08 — [[ATL-048-task-eslint-no-console-guard|ATL-048]] — ESLint `no-console` + structural grep guards. Stood up the monorepo's first ESLint surface (flat config, ESLint 9 + typescript-eslint 8) with `no-console: error` scoped to lib code + overrides for tests/scripts/eval; added `scripts/lint-guards.sh` enforcing the 2 structural invariants deferred from ATL-046 + ATL-047 (no `queue.add(JOBS.…)` bypassing `enqueue()`; no bare `pino({…})` outside `lib/logger.ts`). Fixed 3 lib-code console call sites (audit.ts, opsAlerts.ts, scheduler.ts) — all redaction-bypassing. 3/3 negative cases fire correctly.

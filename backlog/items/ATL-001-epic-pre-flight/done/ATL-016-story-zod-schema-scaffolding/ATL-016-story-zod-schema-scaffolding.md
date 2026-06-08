@@ -1,14 +1,16 @@
 ---
 id: ATL-016
 type: story
-status: todo
+status: done
 priority: p2
 area: eng
 parent: ATL-001
 created: 2026-06-07
-updated: 2026-06-07
+updated: 2026-06-08
 target: 2026-06-21
+completed: 2026-06-08
 estimate: L
+shippedAs: "antatlas-api WIP — packages/shared/src/schemas/{jobs,webhooks,external}/ directory with 16 job-payload schemas + 4 GitHub webhook schemas (push/PR/installation/installation_repositories) + Confluence webhook schema + Anthropic /v1/messages response schema (discriminated union on content-block type for text/tool_use/thinking). Deleted packages/shared/src/types/jobs.ts; CommitKind / ChangePathKind / ConfluencePageEventType migrated to schema-derived z.enums; PushCommit moved to processPushEvent.schema.ts. Wired Schema.parse() at 16 worker job handlers (entry of process()/runner) + 4 GitHub webhook event handlers + Confluence webhook + Anthropic client (`raw → Schema.parse → find type:text block`). 47 new schema unit tests cover valid + drift per schema. 667/667 api + 868/868 worker tests stay green after the migration. Trust-boundary value: orgId.min(1) enforced on every job schema (multi-tenancy invariant); permissive on external (webhooks + SDK) so additive GitHub drift doesn't 400; strict-enough on jobs to catch missing-required-field + wrong-type drift. Anthropic content discriminated union forces ZodError on new block types → drafter abstain path. Pre-flight exit gate item #5 ✅."
 ---
 
 # ATL-016 — Zod Schema Scaffolding at Process/Trust Boundaries

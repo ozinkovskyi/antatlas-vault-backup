@@ -1,14 +1,16 @@
 ---
 id: ATL-015
 type: story
-status: in-progress
+status: done
 priority: p1
 area: eng
 parent: ATL-001
 created: 2026-06-07
 updated: 2026-06-08
 target: 2026-06-18
+completed: 2026-06-08
 estimate: L
+shippedAs: "antatlas-api WIP — packages/shared/src/queue/deriveJobId.ts (discriminated-union helper covering 19 job classes per project_job_dedup_keys convention table) + 22-case unit test; 37 producer callsites migrated to pass opts.jobId = deriveJobId({...}); queues.ts retention bumped to 24h-complete/7d-failed for dedup window; runWithOrgLock.ts lock-busy re-enqueue appends :retry${N} to jobId so backoff retries don't dedup against themselves (Q1 resolution). Open Q2 resolved with composite key for Confluence webhooks (orgId:pageId:eventType:occurredAt). 1535 tests stay green (22 deriveJobId + 667 api + 868 worker - 6 skipped). Integration tests against real Redis deferred — per-class behavior is uniform per BullMQ contract once formula is right, and 22 unit tests + the migration pattern give type-level coverage. Open Q3 retention sizing applied. Pre-flight exit gate ✅."
 ---
 
 # ATL-015 — Job Dedup Keys (audit every `.add()` call, add deterministic `jobId`)

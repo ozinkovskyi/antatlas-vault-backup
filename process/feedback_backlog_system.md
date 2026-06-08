@@ -13,23 +13,31 @@ The AntAtlas backlog at `backlog/` is the single source of truth for work. When 
 
 **How to apply:**
 
-- **Item filesystem layout — hierarchy** (since 2026-06-08 reorg; replaces the prior status-dir scheme):
+- **Item filesystem layout — hierarchy** (since 2026-06-08 reorg, refined with `done/` subdirs same day):
   ```
   backlog/items/
   ├── ATL-NNN-epic-<slug>/
   │   ├── ATL-NNN-epic-<slug>.md
-  │   ├── ATL-MMM-story-<slug>/
+  │   ├── ATL-MMM-story-<slug>/         ← active story
   │   │   ├── ATL-MMM-story-<slug>.md
-  │   │   └── ATL-PPP-task-<slug>.md
+  │   │   ├── ATL-PPP-task-<slug>.md    ← active task
+  │   │   └── done/                     ← done tasks of an OPEN story
+  │   │       └── ATL-QQQ-task-<slug>.md
+  │   ├── done/                         ← done stories of an OPEN epic
+  │   │   └── ATL-RRR-story-<slug>/
   │   └── ...
-  └── archive/    ← fully-done epics relocate here
+  └── archive/                           ← whole-epic close (fully-done epics)
   ```
-  - Epic = dir containing story-dirs + an `_epic_.md` file (named `ATL-NNN-epic-<slug>.md` so wikilinks stay stable).
-  - Story = dir containing task files + an `_story_.md` file.
+  - Epic = dir containing story-dirs + an `ATL-NNN-epic-<slug>.md` file.
+  - Story = dir containing task files + an `ATL-NNN-story-<slug>.md` file.
   - Task = leaf `.md` file inside its parent story dir (or inside an epic dir if no story is appropriate).
-  - **Status lives in frontmatter** (`status: todo | in-progress | blocked | done | cancelled`) — NOT in directory path. Status changes do NOT move files.
-  - Wikilinks `[[ATL-NNN-...]]` resolve by basename across the tree.
-  - `standup_data.sh` walks recursively (find under `items/`, excluding `archive/`); keep this invariant when adding scripts.
+  - **Status lives in frontmatter** (`status: todo | in-progress | blocked | done | cancelled`).
+  - **Two-tier archival** (since 2026-06-08 refinement):
+    - `done/` (within any parent dir) — child item completed while parent is still active. Keeps the active dir listing showing only live work.
+    - `archive/` (at top level only) — whole epic completed. Past-phase storage.
+  - **File MOVES happen on the done transition.** A task done → mv to `<story-dir>/done/`. A story done → mv whole story-dir to `<epic-dir>/done/` (carries any `done/` children along). An epic done → mv whole epic-dir to `archive/`.
+  - Wikilinks `[[ATL-NNN-...]]` resolve by basename across the tree — moves do NOT break them.
+  - `standup_data.sh` + `backlog_audit.sh` walk recursively under `items/`, excluding BOTH `archive/` AND `done/` so reports show only live work. Keep this invariant when adding scripts.
 
 - **When the user mentions new work** (any phrasing: "I should...", "let's add...", "we need to...", "next I want to..."):
   - If genuinely ambiguous or speculative → append one line to `backlog/INBOX.md`.
@@ -42,9 +50,12 @@ The AntAtlas backlog at `backlog/` is the single source of truth for work. When 
 
 - **When the user reports something done**:
   - Update the item's frontmatter: `status: done`, add `completed: YYYY-MM-DD`, optional `shippedAs: "<repo> <sha>"`.
-  - **DO NOT move the file** — it stays in its hierarchical location. (The prior status-dir scheme is gone.)
-  - **Cascade check**: if this was a task, check whether all sibling tasks under the parent story are done — if yes, close the story (run the same routine on the story file). If all stories under the epic are done, move the entire epic dir to `archive/` and mark the epic done.
-  - Append a line to `backlog/DONE.md` under the current quarter.
+  - **Move the file** to the appropriate `done/` location at the same level:
+    - Task done → `mv <story-dir>/<task>.md <story-dir>/done/<task>.md` (mkdir done/ if needed).
+    - Story done → `mv <epic-dir>/<story-dir> <epic-dir>/done/<story-dir>` (the story-dir moves as a unit; its `done/` children come along).
+    - Epic done → `mv <epic-dir> archive/<epic-dir>` (top-level archive only fires at whole-epic close).
+  - **Cascade check**: if this was a task, check whether all sibling tasks under the parent story are done. If yes, close + move the story (run the same routine). If all stories under the epic are done, mv the epic to `archive/` and mark the epic done.
+  - Append a line to `backlog/DONE.md` under the current quarter (chronological log; survives the file move).
   - Remove the row from `backlog/BACKLOG.md` "In Progress" / "Up Next" / "Blocked" sections.
   - Add a one-line entry to `backlog/BACKLOG.md` "Recently Done" section (keep last 5-7 visible).
   - If the work produced a reusable lesson, save a new `feedback_*` memory in `process/`.
