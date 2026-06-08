@@ -13,10 +13,12 @@ The AntAtlas backlog at `backlog/` is the single source of truth for work. When 
 
 **How to apply:**
 
-- **Item filesystem layout** (since 2026-06-07 reorg):
-  - `backlog/items/todo/ATL-NNN-...md` — anything not done (status: `todo` · `in-progress` · `blocked`)
+- **Item filesystem layout** (since 2026-06-07 reorg, three-way split 2026-06-08):
+  - `backlog/items/todo/ATL-NNN-...md` — queued (status: `todo` · `blocked`)
+  - `backlog/items/in-progress/ATL-NNN-...md` — actively being worked this sprint (status: `in-progress`)
   - `backlog/items/done/ATL-NNN-...md` — completed (status: `done` · `cancelled`)
   - Wikilinks `[[ATL-NNN-...]]` resolve by basename across folders — links survive the move.
+  - `standup_data.sh` globs all three subdirs; keep this invariant when adding scripts.
 
 - **When the user mentions new work** (any phrasing: "I should...", "let's add...", "we need to...", "next I want to..."):
   - If genuinely ambiguous or speculative → append one line to `backlog/INBOX.md`.
@@ -37,7 +39,11 @@ The AntAtlas backlog at `backlog/` is the single source of truth for work. When 
 
 - **When the user starts work on something**:
   - Verify WIP ≤3 first. If at limit, push back or ask which to pause.
-  - Move to "In Progress" in `BACKLOG.md`, update item `status: in-progress`.
+  - Update item `status: in-progress`, **`mv` the file from `backlog/items/todo/` to `backlog/items/in-progress/`**, then move row to "In Progress" in `BACKLOG.md`.
+  - Add a wikilink under the **current sprint file** (`sprints/current/*.md`) "In sprint → In-progress" section.
+
+- **When the user reports something done** (extension of the rule above):
+  - If the file was in `items/in-progress/`, move from there to `items/done/` (not from `todo/`).
 
 - **Frontmatter schema** (item files):
   - `id: ATL-NNN` (required, immutable)
@@ -55,5 +61,9 @@ The AntAtlas backlog at `backlog/` is the single source of truth for work. When 
 - **Never invent items the user hasn't authorized.** Extraction from existing memory is fine (see initial seeding). Pure speculation goes in `INBOX.md` as a question, not the backlog.
 
 - **Recurring rituals** (`backlog/RECURRING.md`): proactively remind the user on Sundays ("weekly review window") and on the 1st of the month ("monthly risk + cash review"). Don't auto-execute — flag it.
+
+- **Sprints** (added 2026-06-08): one sprint = one [[project_roadmap_to_paid_2026_06|roadmap]] phase. Files live under `sprints/current/` and rotate to `sprints/past/` on phase exit. Sprint file shape: Goals (2-4) · In sprint (in-progress / up next / stretch by track) · Already shipped · Scope changes · Exit gate (from epic) · Retro (filled at sprint close). Current: [[pre-flight-2026-06-01_2026-06-21]].
+  - On sprint exit (epic promotion): `mv sprints/current/<file> sprints/past/`, fill the Retro section, then create the new sprint file under `current/` mirroring the next epic's exit gate.
+  - Never put more than one file in `sprints/current/` — solo founder, one phase at a time.
 
 Linked: [[feedback_workflow_charter]] (overall workflow rules), [[feedback_post_task_protocol]] (post-task hygiene), [[feedback_adr_decisions]] (decisions live as ADRs in `tasks/adr-*` in the codebase, NOT as backlog items).

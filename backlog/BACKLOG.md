@@ -5,11 +5,13 @@ Synced with [[project_roadmap_to_paid_2026_06|roadmap]] (5 phases, 22 weeks, tar
 
 ## How this works
 
-- **Item files** live under `items/` in subdirs by lifecycle state (since 2026-06-07 reorg):
-  - `items/todo/ATL-NNN-<type>-<slug>.md` — anything not done (status: `todo` · `in-progress` · `blocked`)
+- **Item files** live under `items/` in subdirs by lifecycle state (since 2026-06-07 reorg, three-way split 2026-06-08):
+  - `items/todo/ATL-NNN-<type>-<slug>.md` — queued (status: `todo` · `blocked`)
+  - `items/in-progress/ATL-NNN-<type>-<slug>.md` — actively being worked this sprint (status: `in-progress`)
   - `items/done/ATL-NNN-<type>-<slug>.md` — completed (status: `done` · `cancelled`)
-  - On status change to `done`: update frontmatter (`status: done`, `completed: YYYY-MM-DD`) **and** `mv` the file into `items/done/`. Wikilinks `[[ATL-NNN-...]]` resolve by basename across folders so links survive the move.
+  - On status change: update frontmatter (`status: ...`, `completed: YYYY-MM-DD` if done) **and** `mv` the file into the matching subdir. Wikilinks `[[ATL-NNN-...]]` resolve by basename across folders so links survive the move.
 - **This file** is the dashboard — hand-maintained, shows current state.
+- **Sprints** live in [[sprints]] (added 2026-06-08): one file per phase under `sprints/current/`, rotated to `sprints/past/` on exit. One sprint = one [[project_roadmap_to_paid_2026_06|roadmap]] phase. Current: [[pre-flight-2026-06-01_2026-06-21]].
 - **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-046**.
 - **Status**: `todo` · `in-progress` · `blocked` · `done` · `cancelled`.
 - **Priority**: `p0` (drop everything) · `p1` (this week) · `p2` (this month) · `p3` (eventually).
@@ -45,8 +47,7 @@ _(WIP limit: 3)_
 | [[ATL-019-story-mcp-core-tools\|ATL-019]] | MCP core tools: search_docs, get_doc, check_doc_freshness | eng | p1 | ATL-001 |
 | [[ATL-020-story-mcp-cache-invalidation\|ATL-020]] | MCP cache invalidation (Redis pub/sub on corpus bump) | eng | p2 | ATL-001 |
 | [[ATL-021-story-mcp-customer-onboarding\|ATL-021]] | MCP customer onboarding (PAT UI + config snippets + docs) | product | p1 | ATL-001 |
-| [[ATL-008-story-engine-redesign-b1-b2\|ATL-008]] | Engine redesign closeout — B.1/B.2 (Atlassian scope) | eng | p2 | ATL-001 |
-| [[ATL-009-story-engine-redesign-c1-c2-c3\|ATL-009]] | Engine redesign closeout — C.1/C.2/C.3 (prod cutover) | eng | p2 | ATL-001 |
+| [[ATL-008-story-engine-redesign-b1-b2\|ATL-008]] | Confluence auto-subscribe webhooks + per-org webhook secret (no longer Pre-flight gate; trigger = first Confluence-paid customer feels manual-setup friction) | eng | p3 | ATL-002 |
 | [[ATL-010-story-icp-prospect-list\|ATL-010]] | Build ICP-targeted prospect list of 30 | gtm | p1 | ATL-002 |
 | [[ATL-011-story-sales-partner-pipeline\|ATL-011]] | Activate sales partner pipeline | gtm | p2 | ATL-002 |
 | [[ATL-012-story-sept-sla-gate-decision\|ATL-012]] | Sept 1 SLA gate decision — Path A/B/C | gtm | p2 | ATL-003 |
@@ -81,6 +82,7 @@ Two skill-generated backlogs (`freshness-table.md` 2026-04-30 + `claude-automati
 
 ## Recently Done
 
+- 2026-06-08 — [[ATL-009-story-engine-redesign-c1-c2-c3|ATL-009]] — Engine Redesign C.1/C.2/C.3 — AUDIT CLOSE. Already on main via `b251217` (migration squash) + `2980191` (Confluence fingerprint backfill) + `0589e1f` (retention reaper dry-run). Sibling [[ATL-008-story-engine-redesign-b1-b2|ATL-008]] demoted to p3 + re-parented under [[ATL-002-epic-first-contact|ATL-002]] (manual-setup workaround in place; no longer blocks Pre-flight).
 - 2026-06-07 — [[ATL-024-story-freshness-render-unknown-state|ATL-024]] — Render `unknown` freshness state (antatlas-app `1743f19`)
 - 2026-06-07 — [[ATL-025-story-freshness-row-evidence|ATL-025]] — Per-row evidence subtitle (antatlas-app `9c1eec7` — push pending)
 - 2026-06-07 — [[ATL-007-story-oauth-callbacks|ATL-007]] — OAuth callbacks shipped (real-system verification; E2E test split to [[ATL-044-task-oauth-e2e-test|ATL-044]])

@@ -14,7 +14,8 @@ When saving a new memory, route by topic:
 | `process/` | Feedback rules — how to work, when to verify, what not to do (all `feedback_*` memories) |
 | `ops/` | Operational TODOs, config-to-do, time-bound action items |
 | `people/` | Humans in the funnel — design partners, prospects, advisors, investors. One file per person (`person_<firstname>_<lastname>.md` or `person_<handle>.md`). Frontmatter: role, source, status, last-contact. Narrative beats fields. |
-| `backlog/` | THE work backlog (epics/stories/tasks, ID `ATL-NNN`). Convention in [[process/feedback_backlog_system]]. Update on every work-related conversation. |
+| `backlog/` | THE work backlog (epics/stories/tasks, ID `ATL-NNN`). Convention in [[process/feedback_backlog_system]]. Update on every work-related conversation. Item files live in `items/{todo,in-progress,done}/` (three-way split since 2026-06-08). |
+| `sprints/` | One sprint = one roadmap phase. `sprints/current/` holds the active sprint file; `sprints/past/` archives shipped ones. Sprint file = Goals + In-sprint items (by track) + Exit gate + Retro. Convention in [[process/feedback_backlog_system]]. |
 
 If a memory genuinely spans two domains, put it where its **primary action** lives, link from the other.
 
@@ -100,7 +101,13 @@ The single source of truth for work. Entry point: **[[backlog/BACKLOG|BACKLOG]]*
 - [DONE](backlog/DONE.md) — chronological log
 - [RISKS](backlog/RISKS.md) — risk register
 - [RECURRING](backlog/RECURRING.md) — weekly/monthly rituals
-- Items: `backlog/items/ATL-NNN-*.md` (5 epics ATL-001…005 seeded from roadmap phases, 8 stories ATL-006…013 from current state)
+- Items: `backlog/items/{todo,in-progress,done}/ATL-NNN-*.md` (three-way split since 2026-06-08; 5 epics ATL-001…005, stories ATL-006…045)
+
+## Sprints
+
+One sprint = one [[gtm/project_roadmap_to_paid_2026_06|roadmap]] phase. Active sprint file under `sprints/current/`, rotated to `sprints/past/` on phase exit. Convention in [[process/feedback_backlog_system]].
+
+- [Pre-flight sprint (Jun 1-21, 2026)](sprints/current/pre-flight-2026-06-01_2026-06-21.md) — active. Goals: legal entity live · onboarding works end-to-end · engine hardened · ICP list of 30 staged.
 
 ## People
 
