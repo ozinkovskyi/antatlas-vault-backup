@@ -1,15 +1,23 @@
 ---
 id: ATL-018
 type: story
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-001
 created: 2026-06-07
-updated: 2026-06-07
+updated: 2026-06-08
+completed: 2026-06-08
 target: 2026-06-15
 estimate: M
 ---
+
+> **2026-06-08 close note** — Shipped on `feat/mcp-implementation` in 3 commits:
+> - `7525d9e` — migration `20260608223000_add_personal_access_tokens` (PersonalAccessToken table + Organization.mcpSubdomain + RLS) + `packages/shared/src/mcp/{tokenFormat,subdomain}.ts` + 23 unit tests
+> - `c08ab43` — `packages/api/src/routes/tokens.ts` (POST/GET/DELETE /api/v1/tokens) + 8 integration tests
+> - `f8b5975` — `packages/mcp/src/middleware/patAuth.ts` (full pipeline: subdomain→orgId via Redis cache → Bearer parse → scrypt verify → expiry/revoked/cross-tenant → per-IP/prefix/subdomain failure rate limits → per-org success bucket → request.org+userId+pat decoration → lastUsedAt touch) + 13 hermetic tests
+>
+> Dashboard PAT UI is a separate story (deferred per the original "CLI/Postman for MVP" note). RLS Phase 1b tightening on `personal_access_tokens` rolls into [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]] alongside every other multi-tenant table.
 
 # ATL-018 — PAT (Personal Access Token) Auth for MCP
 

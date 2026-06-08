@@ -85,15 +85,16 @@ Ship `packages/mcp` as a working, tested, deployment-ready service:
 
 This sprint will span **5–7 focused sessions** (not one). Per-session targets:
 
-| Session | Target | Why split |
+| Session | Target | Status |
 |---|---|---|
-| 1 (today) | Phase 1: ATL-022 RLS + ATL-017 scaffold + ATL-068 routing | Foundation; ATL-022 alone is a schema migration that deserves its own focus (per CLAUDE.md migration discipline) |
-| 2 | Phase 2: ATL-018 PAT + ATL-064/065 (envelope + capabilities) | Auth + forward-compat contracts go together — they shape every tool's surface |
-| 3 | Phase 3: ATL-019 (3 tools) + ATL-020 (cache) | Core feature delivery |
-| 4 | Phase 4a: ATL-021 (dashboard) + ATL-070 (rotation) | Dashboard work; cross-package (api + app) |
-| 5 | Phase 4b: ATL-066 (rule artifacts) | Customer-facing UX + Loom demo |
-| 6 | Phase 5a: ATL-069 (load tests) | Validation + capacity verification |
-| 7 | Phase 5b: ATL-067 measurement + ATL-043 dogfood | Empirical measurement requires 7 days of usage — calendar-bound, not session-bound |
+| 1 (2026-06-08 ✅) | ATL-017 scaffold + ATL-068 read-replica routing | shipped — commits `3c0707c` + `fc53ae4` |
+| 2 (2026-06-08 ✅) | ATL-022 Phase 1a — RLS + permissive policies + withOrgContext helper + Fastify decorator. Phase 1b (RESTRICTIVE + ~50-file adoption) spawned to [[ATL-071-story-rls-phase-1b-restrictive\|ATL-071]] | shipped — commits `c5482a4` + `9ddba1a` |
+| 3 (2026-06-08 ✅) | ATL-018 PAT auth (schema + helpers + API routes + MCP middleware) + ATL-064 response envelope + ATL-065 list_capabilities + Guard 5 lint rule | shipped — commits `7525d9e` + `c08ab43` + `f8b5975` + `b022162` + `a652a44` |
+| 4 | Phase 3: ATL-019 (3 tools) + ATL-020 (cache) | next |
+| 5 | Phase 4a: ATL-021 (dashboard) + ATL-070 (rotation) | queued |
+| 6 | Phase 4b: ATL-066 (rule artifacts) | queued |
+| 7 | Phase 5a: ATL-069 (load tests) | queued |
+| 8 | Phase 5b: ATL-067 measurement + ATL-043 dogfood | calendar-bound (7-day dogfood window) |
 
 ## Exit gate
 

@@ -1,15 +1,18 @@
 ---
 id: ATL-064
 type: story
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-001
 created: 2026-06-08
 updated: 2026-06-08
+completed: 2026-06-08
 target: 2026-06-15
 estimate: S
 ---
+
+> **2026-06-08 close note** — Shipped on `feat/mcp-implementation` in commit `b022162`. Zod schema at `packages/shared/src/schemas/mcp/responseEnvelope.ts` locks the OUTER `{ data, meta: { cached, corpusVersion, latencyMs, tokenCount?, toolVersion }, health: { upstreamChainFreshness, lastSyncedAt? } }` shape. `packages/mcp/src/lib/wrapResponse.ts` provides the `wrapResponse(data, ctx)` helper that ATL-019 tool handlers will call. `computeUpstreamChainFreshness` queries `sync_jobs` for the org's most recent done row and classifies as fresh (≤6h) / degraded (6-48h) / unknown (>48h or none); result cached per-org in Redis 60s. Backward-compat pin test makes any field removal explicit in the diff. 19 hermetic tests. Tools wire ATL-019.
 
 # ATL-064 — Lock MCP response envelope contract at MVP (forward-compat + chain-health surface)
 

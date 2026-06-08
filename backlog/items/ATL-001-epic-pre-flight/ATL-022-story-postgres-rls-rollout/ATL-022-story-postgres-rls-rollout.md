@@ -1,15 +1,19 @@
 ---
 id: ATL-022
 type: story
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-001
 created: 2026-06-07
-updated: 2026-06-07
+updated: 2026-06-08
+completed: 2026-06-08
 target: 2026-06-12
 estimate: M
+spawns: ATL-071
 ---
+
+> **2026-06-08 close note** — Phase 1a (enable RLS + permissive policies + helper + Fastify decorator) shipped on `feat/mcp-implementation` (commits c5482a4 + 9ddba1a). Phase 1b (RESTRICTIVE policy + cross-cutting route/worker adoption of `withOrgContext`) splits off as [[ATL-071-story-rls-phase-1b-restrictive]] — that work spans ~50+ files and deserves its own focus. Phase 1a alone closes ATL-022's pre-flight intent: the schema safety net is in place; the helper is published; the Fastify decorator is wired and tested for cross-request-leak resistance.
 
 # ATL-022 — Postgres Row-Level Security Rollout (MCP-relevant tables Phase 1)
 
@@ -25,25 +29,27 @@ Source: [[feedback_multi_tenancy_invariants]] (architectural improvement worth d
 
 ### Phase 1 table scope (MCP-reads + new MCP tables)
 
-- [ ] `DocSource` — RLS enabled, policy `USING (org_id = current_setting('app.org_id', true)::uuid)`
-- [ ] `DocCodeMatch` — same
-- [ ] `DocFreshnessState` — same
-- [ ] `DocFreshnessStateTransition` — same
-- [ ] `Repository` — same
-- [ ] `ConfluenceSpace` — same
-- [ ] `ServiceNode` — same
-- [ ] `Spec` — same
-- [ ] `DocUpdateProposal` — same
-- [ ] `PersonalAccessToken` (new from [[ATL-018-story-mcp-pat-auth]]) — same
-- [ ] `McpUsageEvent` (new from [[ATL-019-story-mcp-core-tools]]) — same
-- [ ] `Organization` and `OrganizationMember` — different policy: user must be a member (`USING (id IN (SELECT org_id FROM organization_member WHERE user_id = current_setting('app.user_id', true)::uuid))`)
+- [x] `DocSource` — RLS enabled (Phase 1a: `USING (true)`; Phase 1b → [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]] tightens to `USING (org_id = current_setting('app.org_id', true)::uuid)`)
+- [x] `DocCodeMatch` — Phase 1a permissive (→ ATL-071 restrictive)
+- [x] `DocFreshnessState` — Phase 1a permissive (→ ATL-071 restrictive)
+- [x] `DocFreshnessStateTransition` — Phase 1a permissive (→ ATL-071 restrictive)
+- [x] `Repository` — Phase 1a permissive (→ ATL-071 restrictive)
+- [x] `ConfluenceSpace` — Phase 1a permissive (→ ATL-071 restrictive)
+- [x] `ServiceNode` — Phase 1a permissive (→ ATL-071 restrictive)
+- [x] `Spec` — Phase 1a permissive (→ ATL-071 restrictive)
+- [x] `DocUpdateProposal` — Phase 1a permissive (→ ATL-071 restrictive)
+- [ ] `PersonalAccessToken` — created with RLS by [[ATL-018-story-mcp-pat-auth]]
+- [ ] `McpUsageEvent` — created with RLS by [[ATL-019-story-mcp-core-tools]]
+- [x] `Organization` and `OrganizationMember` — Phase 1a permissive (→ ATL-071 membership-based: `USING (id IN (SELECT org_id FROM organization_members WHERE user_id = current_setting('app.user_id', true)::uuid))`)
 
 ### Application changes
 
-- [ ] Every API route handler sets `app.org_id` GUC after `orgContext` middleware decorates `request.org` (Prisma transaction wrapper or middleware that runs `SET LOCAL app.org_id = '<uuid>'`)
-- [ ] Every worker job sets `app.org_id` at the start of the handler (orgId is in every payload per [[feedback_multi_tenancy_invariants]])
-- [ ] MCP server sets `app.org_id` in `patAuth` middleware (per [[ATL-018-story-mcp-pat-auth]])
-- [ ] Default-deny mode: if `app.org_id` is unset, policy returns empty (no `current_setting('app.org_id', true)` defaults to NULL → comparison fails → 0 rows). This is the safety net.
+- [x] `withOrgContext(prisma, orgId, fn)` helper exported from `@antatlas/shared/db` — Phase 1a ships the primitive
+- [x] `rlsContextPlugin` Fastify plugin decorates every request with `request.txWithOrg(fn)` — opt-in per route; throws when called without `orgContext` preHandler
+- [ ] Every API route handler migrated to use `request.txWithOrg(...)` instead of bare `prisma.*` calls — → [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]] (~50 files)
+- [ ] Every worker job wrapped in `withOrgContext(prisma, job.data.orgId, ...)` — → [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]] (16 handlers)
+- [ ] MCP server sets `app.org_id` via `withOrgContext` in `patAuth` middleware (per [[ATL-018-story-mcp-pat-auth]])
+- [ ] Default-deny mode: policy switched to RESTRICTIVE so unset GUC returns 0 rows — → [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]]
 
 ### Special cases (system-table allowlist)
 
@@ -52,17 +58,20 @@ Source: [[feedback_multi_tenancy_invariants]] (architectural improvement worth d
 
 ### Migration discipline
 
-- [ ] Migration follows expand pattern per [[feedback_schema_migration_discipline]]:
-  - [ ] Phase 1a: enable RLS in `FORCE` mode but with permissive policy (logs only); deploy app code that sets the GUC
-  - [ ] Phase 1b: switch policy to restrictive (`USING (...)`); verify no app regressions
-- [ ] Migration is reversible: `ALTER TABLE ... DISABLE ROW LEVEL SECURITY` is one statement per table — rollback runbook included in PR
+- [x] Migration follows expand pattern per [[feedback_schema_migration_discipline]]:
+  - [x] Phase 1a: enable RLS + permissive policy (`USING (true)`) — shipped at `20260608220000_enable_rls_phase_1a` (commit c5482a4)
+  - [ ] Phase 1b: switch policy to restrictive — → [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]] after route + worker adoption
+- [ ] Migration is reversible: `ALTER TABLE ... DISABLE ROW LEVEL SECURITY` is one statement per table — rollback runbook in PR (Phase 1a is zero-risk; rollback runbook deferred to Phase 1b PR where the risk lives)
 
 ### Verification
 
-- [ ] Two-org integration tests per Phase-1 table: query under org-A returns A's rows, never B's; query with GUC unset returns 0 rows (default-deny)
-- [ ] **Negative test**: deliberately remove the `orgId:` filter from a Prisma call in a test; verify it returns 0 rows (RLS catches what app forgot) — proves the defense-in-depth works
-- [ ] Performance check: RLS adds <5% latency on a 95p representative query (PG planner usually pushes the policy into the index scan)
-- [ ] Audit logs: enable PG `log_statement = 'ddl'` during rollout to catch any missed table
+- [x] Phase 1a integration test (`rlsPhase1a.integration.test.ts`): verifies `relrowsecurity = true` on every in-scope table; verifies `pg_policies` has a row per table; verifies `set_config('app.org_id', orgId, true)` works inside the helper's tx; verifies SET LOCAL does NOT leak outside the tx; verifies PERMISSIVE policy lets every row through with AND without the helper (Phase 1a guarantee). Self-skips when migration is unapplied.
+- [x] Phase 1a unit test (`withOrgContext.test.ts`): 5 tests against mocked prisma — opens tx exactly once + runs set_config once + parametrized orgId (no SQL injection) + propagates return + propagates throw + ordering (set_config BEFORE callback).
+- [x] Phase 1a plugin test (`rlsContext.test.ts`): 4 hermetic tests — decorator surface · delegates with right orgId · throws when orgContext absent · concurrent-injects prove no cross-request leak.
+- [ ] Two-org integration tests per Phase-1 table (RESTRICTIVE behavior) — → [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]]
+- [ ] **Negative test**: forget `orgId:` filter → returns 0 rows — → [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]] (requires RESTRICTIVE)
+- [ ] Performance check: RLS adds <5% latency on 95p representative query — → [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]]
+- [ ] Audit logs: enable PG `log_statement = 'ddl'` during rollout — → [[ATL-071-story-rls-phase-1b-restrictive|ATL-071]]
 
 ## Notes
 
@@ -78,4 +87,5 @@ Source: [[feedback_multi_tenancy_invariants]] (architectural improvement worth d
 - [[feedback_test_strategy]] (two-org test + negative test patterns)
 - [[project_mcp_server_system_design]] (MCP is the forcing function)
 - [[ATL-017-story-mcp-package-scaffold]], [[ATL-018-story-mcp-pat-auth]], [[ATL-019-story-mcp-core-tools]] (MCP stories depend on this for defense-in-depth)
+- [[ATL-071-story-rls-phase-1b-restrictive]] (Phase 1b spawn: RESTRICTIVE + cross-cutting adoption + enforcement tests)
 - Epic: [[ATL-001-epic-pre-flight]]

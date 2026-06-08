@@ -1,15 +1,18 @@
 ---
 id: ATL-065
 type: story
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-001
 created: 2026-06-08
 updated: 2026-06-08
+completed: 2026-06-08
 target: 2026-06-16
 estimate: S
 ---
+
+> **2026-06-08 close note** — Shipped on `feat/mcp-implementation` in commit `a652a44`. `packages/mcp/src/tools/list_capabilities.ts` registers the catalog (1 tool today — `list_capabilities` itself — sans `.vN` BY DESIGN as the meta-tool). `packages/mcp/src/routes/capabilities.ts` serves `GET /mcp/list_capabilities` (auth-gated, envelope-wrapped) + `GET /schemas/<name>.json` (public, Cache-Control 1h). Guard 5 in `scripts/lint-guards.sh` enforces `.vN` suffix on every non-meta tool — verified by a negative-case child-process test against a planted-offender temp tree. ATL-019 appends `search_docs.v1`, `get_doc.v1`, `check_doc_freshness.v1` (and the catalog pin test will update to reflect the growth — surfaces the customer-visible change in the diff). 11 hermetic tests.
 
 # ATL-065 — `list_capabilities()` discovery tool + tool name versioning convention
 

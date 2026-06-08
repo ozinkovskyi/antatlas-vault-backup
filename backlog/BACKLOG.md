@@ -30,7 +30,7 @@ Synced with [[project_roadmap_to_paid_2026_06|roadmap]] (5 phases, 22 weeks, tar
 - **Cascade close + move**: when a task is `done` → mv to `<story-dir>/done/`. When all tasks under a story are done → close + mv story to `<epic-dir>/done/`. When all stories under an epic are done → mv epic to top-level `archive/`. `standup_data.sh` + `backlog_audit.sh` surface cascade candidates automatically and exclude both `archive/` AND `done/` from scans.
 - **Wikilinks** resolve by basename across the tree — `[[ATL-014-story-api-observability]]` finds the file regardless of how deep it's nested. Short form `[[ATL-014]]` also works as long as the prefix is unique.
 - **Sprints**: one file per phase under `sprints/current/`, rotated to `sprints/past/` on exit. One sprint = one roadmap phase. Current: [[pre-flight-2026-06-01_2026-06-21]].
-- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-071**.
+- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-072**.
 - **Priority**: `p0` (drop everything) · `p1` (this week) · `p2` (this month) · `p3` (eventually).
 - **Area**: `eng` · `product` · `gtm` · `legal` · `ops` · `fundraising`.
 - **WIP limit**: ≤3 stories `in-progress` at once (epics don't count). If at limit, finish or pause one first.
@@ -57,7 +57,6 @@ Pre-flight focus — see [[pre-flight-2026-06-01_2026-06-21]] for full sprint pl
 
 | ID | Title | Area | Priority |
 |---|---|---|---|
-| [[ATL-022-story-postgres-rls-rollout\|ATL-022]] | Postgres RLS rollout — MCP-relevant tables | eng | p1 |
 | [[ATL-010-story-icp-prospect-list\|ATL-010]] | Build ICP-targeted prospect list of 30 | gtm | p1 |
 
 ## Stretch / at-risk this sprint
@@ -66,13 +65,9 @@ MCP stack — ambitious for 13 remaining days. Likely candidate for slip into [[
 
 | ID | Title | Priority |
 |---|---|---|
-| [[ATL-017-story-mcp-package-scaffold\|ATL-017]] | Scaffold `packages/mcp` | p1 |
-| [[ATL-018-story-mcp-pat-auth\|ATL-018]] | PAT auth | p1 |
 | [[ATL-019-story-mcp-core-tools\|ATL-019]] | MCP core tools | p1 |
 | [[ATL-020-story-mcp-cache-invalidation\|ATL-020]] | MCP cache invalidation | p2 |
 | [[ATL-021-story-mcp-customer-onboarding\|ATL-021]] | MCP customer onboarding | p1 |
-| [[ATL-064-story-mcp-response-envelope-contract\|ATL-064]] | MCP response envelope contract (lock-at-MVP, chain-health surface) | p1 |
-| [[ATL-065-story-mcp-capabilities-discovery\|ATL-065]] | `list_capabilities()` + tool name versioning convention | p1 |
 | [[ATL-066-story-mcp-customer-rule-artifacts\|ATL-066]] | Customer AI client rule artifacts (Cursor / Claude Code / Cline / Windsurf) | p1 |
 | [[ATL-067-story-mcp-token-savings-measurement\|ATL-067]] | Empirical token-savings measurement (pilot pitch anchor) | p1 |
 | [[ATL-068-story-mcp-pg-read-replica-prep\|ATL-068]] | PG read-replica routing prep for `packages/mcp` | p2 |
@@ -94,6 +89,7 @@ MCP stack — ambitious for 13 remaining days. Likely candidate for slip into [[
 | [[ATL-013-story-llm-cost-audit\|ATL-013]] | LLM cost audit — actuals vs cost-model | eng/gtm | p2 | ATL-003 |
 | [[ATL-059-story-multi-region-refresh-readiness\|ATL-059]] | Multi-region refresh chain readiness (3 tasks ATL-060…062) | eng | p3 | ATL-005 |
 | [[ATL-063-story-chain-coordination-protocol-v2\|ATL-063]] | Chain coordination protocol v2 — per-side `sync_jobs` + ErrorPolicy + StateMachine | eng | p2 | ATL-005 |
+| [[ATL-071-story-rls-phase-1b-restrictive\|ATL-071]] | RLS Phase 1b — RESTRICTIVE policies + ~50-file route/worker adoption (spawned from ATL-022) | eng | p2 | ATL-001 (post-pilot) |
 
 ## Blocked
 
