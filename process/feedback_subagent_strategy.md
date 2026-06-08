@@ -4,6 +4,7 @@ description: "When Claude spawns a subagent vs handles inline. Available agent t
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 Subagents are the single biggest leverage tool Claude has after memory itself — but they cost real tokens and starting them cold costs Claude's main context the time to brief them. Use them when the work is genuinely parallelizable, context-heavy, or research-shaped. Don't use them when a direct tool call would do the same job in less time.

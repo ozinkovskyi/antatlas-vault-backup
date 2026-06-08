@@ -4,6 +4,7 @@ description: "Memory + backlog hygiene rules. Detect contradictions, prune stale
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 A growing knowledge graph is an asset only if it's accurate. Stale memories, contradictions between memories, orphan forward-references, and broken wikilinks compound: each one is small, the aggregate is a system that lies to future sessions. Maintenance is non-optional. The rules below codify when and how Claude prunes, consolidates, and detects rot.

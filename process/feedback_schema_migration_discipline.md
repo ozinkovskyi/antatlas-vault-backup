@@ -4,6 +4,7 @@ description: "Schema is the most expensive thing to change wrong. Rules: expand/
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 A bad migration is the one bug class that can produce silent data loss with zero alerts. AntAtlas has 42 Prisma models and growing; every customer pilot adds production data that must survive every schema change. The cost of a botched migration scales with customer count and is asymmetric: a good migration is invisible, a bad one is unrecoverable.

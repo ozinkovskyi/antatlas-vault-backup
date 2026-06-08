@@ -3,6 +3,7 @@ name: feedback-schema-vs-code-audit
 description: When a DoD targets defensive or speculative code, FIRST verify whether the schema (or some other system layer) already enforces the invariant the code is redundantly checking. If yes, prefer a documentation close (code-comment + audit query) over a refactor that cascades through tests. Same pattern catches DoDs whose backend half was already shipped.
 metadata:
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 Some backlog items describe a "code smell" that is in fact defensive scaffolding from before a database constraint, type, or other system invariant was added. Other items describe "we need to ship X + Y" without realising X was already shipped in a prior session. The naive fix — refactor the code to match its true semantics, or build the new backend — can cascade through tests, mocks, and interface contracts that depended on the historical shape. The right answer is often a documentation close: code comment + audit query + frontmatter note that the apparent problem is already solved.

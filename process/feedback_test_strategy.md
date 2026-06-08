@@ -4,6 +4,7 @@ description: "Test pyramid for AntAtlas: integration > unit for data paths, gold
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 Tests in AntAtlas exist to make refactoring safe and to catch the bug classes that production cannot debug after the fact. The shape of the pyramid is product-specific: heavy on integration (data flows through DB → worker chain → API), thin on isolated unit tests of pure functions, golden for non-deterministic outputs (LLM, parsers). The wrong shape — lots of unit tests on mocked Prisma calls — produces a green CI and a broken product.

@@ -3,6 +3,7 @@ name: feedback-pre-build-relevance-audit
 description: Before building infrastructure to satisfy a DoD that frames a bug in terms of existing storage/state, grep for the WRITERS of that storage. Zero consumers = the failure mode cannot occur = the DoD may be solving a non-problem. Deletion of the dead infrastructure may be the right answer.
 metadata:
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 When a backlog item's Why-section blames existing infrastructure for a failure ("X is lost on browser clear", "X drifts when nobody's looking", "X is invisible to teammates"), the failure mode can only fire IF something writes to X in production. Before designing the migration or feature that "fixes" X, run a grep across the codebase for the writer of X.

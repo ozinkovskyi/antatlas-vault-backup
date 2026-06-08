@@ -4,6 +4,7 @@ description: "Never hardcode IDs, UUIDs, or environment-specific values — even
 metadata: 
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
   originSessionId: 398379dd-bc08-44e2-bdc8-4ca75e89dc95
 ---
 

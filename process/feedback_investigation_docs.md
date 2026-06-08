@@ -4,6 +4,7 @@ description: Save investigation findings and feature documentation to a discover
 metadata: 
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
   originSessionId: 0ed5f743-8ec4-4b64-9f35-ba0948e5627b
 ---
 

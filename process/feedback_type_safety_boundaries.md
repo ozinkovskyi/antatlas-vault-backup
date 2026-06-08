@@ -4,6 +4,7 @@ description: "TypeScript types are not enough at process boundaries. Zod validat
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 TypeScript types disappear at runtime. Anywhere AntAtlas crosses a process or trust boundary — webhook bodies from GitHub/Confluence, job payloads from API to worker, env vars, external API responses, request bodies from the dashboard — types are only as good as runtime validation. Skip Zod at these boundaries and you ship undefined behavior the moment a webhook field disappears or a job payload drifts between deploys.

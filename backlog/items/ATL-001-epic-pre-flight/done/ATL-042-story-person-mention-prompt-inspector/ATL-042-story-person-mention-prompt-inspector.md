@@ -1,13 +1,15 @@
 ---
 id: ATL-042
 type: story
-status: todo
+status: done
 priority: p2
 area: ops
 parent: ATL-001
 created: 2026-06-07
 updated: 2026-06-07
+completed: 2026-06-08
 estimate: M
+shippedAs: user_prompt_inspector.sh + UserPromptSubmit hook wired. 14 mention patterns; smoke-tested positive fires structured JSON, negatives silent.
 ---
 
 # ATL-042 — Person-mention → people/ update enforcement (UserPromptSubmit hook)

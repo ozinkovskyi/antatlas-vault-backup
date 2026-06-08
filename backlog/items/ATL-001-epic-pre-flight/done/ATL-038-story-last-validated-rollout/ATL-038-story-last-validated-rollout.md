@@ -1,13 +1,15 @@
 ---
 id: ATL-038
 type: story
-status: todo
+status: done
 priority: p2
 area: ops
 parent: ATL-001
 created: 2026-06-07
 updated: 2026-06-07
+completed: 2026-06-08
 estimate: M
+shippedAs: last_validated: 2026-06-08 seeded on all 24 feedback_*.md files. RECURRING.md monthly section gained the 90-day rule re-validation step (ATL-038).
 ---
 
 # ATL-038 — Add `last_validated` frontmatter + monthly audit ritual

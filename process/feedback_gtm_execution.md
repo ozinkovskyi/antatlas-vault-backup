@@ -4,6 +4,7 @@ description: "Claude as a GTM partner, not just an engineering one. Rules for: p
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 Claude's default mode is engineering-shaped — code, schema, architecture. AntAtlas's success in 2026 is bottlenecked by GTM execution, not engineering execution ([[project_roadmap_to_paid_2026_06]] — 5 phases, 4 of 5 are GTM-heavy). Claude must operate as a GTM partner with the same rigor it brings to code: same memory discipline, same backlog discipline, same verification rigor, same proactive surfacing of issues.

@@ -4,6 +4,7 @@ description: "The AntAtlas backlog lives in backlog/. When the user discusses wo
 metadata: 
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
   originSessionId: 413e17be-856c-4825-a2b1-c9f55c77c390
 ---
 

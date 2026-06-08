@@ -4,6 +4,7 @@ description: "Security invariants for B2B SaaS handling customer source code + d
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 AntAtlas reads customer source code, OAuth tokens, and Confluence pages. The blast radius of a security failure is "every customer's private code on the internet" — exactly the scenario that ends pilots before they convert. The rules below are not "best practice" suggestions; they are the baseline that a security-aware buyer (every engineering team you want as a customer) will check before signing.

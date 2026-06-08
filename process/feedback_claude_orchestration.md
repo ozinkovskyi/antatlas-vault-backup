@@ -4,6 +4,7 @@ description: "Claude's operating system for AntAtlas sessions. Session lifecycle
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 This memory is Claude's operating system for AntAtlas — the rule that orchestrates how Claude shows up, decides, acts, and closes the loop in every session. Sub-rules ([[feedback_workflow_charter]], [[feedback_post_task_protocol]], [[feedback_backlog_system]], the 9 Principal-tier rules) live below this one. When in doubt about how to behave, read this first.

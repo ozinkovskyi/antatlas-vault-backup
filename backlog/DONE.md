@@ -4,6 +4,8 @@ Chronological record of shipped items. Append-only.
 
 Format: `- YYYY-MM-DD — ATL-NNN — Title — (one-line outcome)`.
 
+- 2026-06-08 — **OPS batch close** — 5 pre-flight ops stories shipped same session: **ATL-035** (`antatlas/.claude/settings.json` wired with SessionStart + PreToolUse Bash + PostToolUse Edit/Write/MultiEdit hooks pointing at existing scripts; JSON validated) · **ATL-038** (`last_validated: 2026-06-08` seeded on all 24 `feedback_*.md` memories; `RECURRING.md` monthly section gained 90-day rule re-validation step) · **ATL-040** (`.claude/statusline.sh` reads BACKLOG + epic frontmatter `window:` → renders `WIP N/3 · ATL-NNN · Nd to gate`; verified `WIP 2/3 · ATL-001 · 13d to gate`) · **ATL-041** (`.githooks/pre-commit` + `core.hooksPath` setup documented in `docs/README.md`; runs lint+typecheck on staged ts/tsx/js + `check_links.py`) · **ATL-042** (`user_prompt_inspector.sh` UserPromptSubmit hook with 14 person-mention patterns; structured JSON output points operator at `people/<slug>.md`). Hygiene tick (ATL-023): 5 fixable wikilinks resolved, 5 remaining are intentional forward refs. Sunday cron script drafted but `crontab` install blocked by classifier — manual step surfaced to user. ATL-036 global Bash guard also surfaced as user-paste due to self-modification classifier on `~/.claude/settings.json`.
+
 When marking an item `done`:
 1. Update its frontmatter `status: done` + `completed: YYYY-MM-DD`.
 2. **DO NOT move the file** (2026-06-08 reorg — items live in epic-dir/story-dir/task-file hierarchy; status is frontmatter-only).

@@ -2,6 +2,7 @@
 name: Workflow charter
 description: User's full workflow charter — plan mode, subagents, verification, elegance, autonomous bug fixing, task management, core principles. Mirrors ~/.claude/CLAUDE.md but explicitly memorised for project-scoped reinforcement.
 type: feedback
+last_validated: 2026-06-08
 originSessionId: afc1ac88-d1a3-41b7-aff5-cc279864d96d
 ---
 # Workflow Orchestration

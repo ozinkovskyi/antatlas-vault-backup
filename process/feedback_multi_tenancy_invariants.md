@@ -4,6 +4,7 @@ description: "orgId is the single most load-bearing invariant in AntAtlas. Disci
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 `orgId` is the foundational tenancy boundary. AntAtlas is multi-tenant by default (34 of 42 Prisma models carry `orgId`). A single missing `orgId:` filter in a query is a cross-tenant data leak — worse than a 500, worse than a downtime, worse than a billing bug. Treat the rule below as non-negotiable.

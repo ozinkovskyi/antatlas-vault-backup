@@ -1,13 +1,15 @@
 ---
 id: ATL-035
 type: story
-status: todo
+status: done
 priority: p1
 area: ops
 parent: ATL-001
 created: 2026-06-07
 updated: 2026-06-07
+completed: 2026-06-08
 estimate: S
+shippedAs: Settings.json wired with SessionStart + PreToolUse Bash + PostToolUse Edit/Write/MultiEdit hooks pointing at existing scripts. Verified JSON valid + all 3 scripts executable.
 ---
 
 # ATL-035 — Paste project hooks into `antatlas/.claude/settings.json`

@@ -4,6 +4,7 @@ description: "Apply SOLID + DRY to AntAtlas code with concrete examples grounded
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 SOLID is not a slogan or a hiring filter — it is the discipline that lets a 42-model multi-tenant SaaS evolve without rewrites. AntAtlas already has SOLID-correct examples worth copying; it also has surfaces where SOLID drift will become expensive. Apply pragmatically: do not abstract a one-shot script; do introduce the abstraction the third time a pattern recurs.

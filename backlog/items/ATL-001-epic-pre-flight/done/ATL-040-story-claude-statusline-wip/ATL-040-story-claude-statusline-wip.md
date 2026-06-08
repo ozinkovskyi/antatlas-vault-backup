@@ -1,13 +1,15 @@
 ---
 id: ATL-040
 type: story
-status: todo
+status: done
 priority: p2
 area: ops
 parent: ATL-001
 created: 2026-06-07
 updated: 2026-06-07
+completed: 2026-06-08
 estimate: S
+shippedAs: Statusline at .claude/statusline.sh, wired in .claude/settings.json. Output: WIP 2/3 . ATL-001 . 13d to gate.
 ---
 
 # ATL-040 — Status line showing WIP / active epic / next deadline

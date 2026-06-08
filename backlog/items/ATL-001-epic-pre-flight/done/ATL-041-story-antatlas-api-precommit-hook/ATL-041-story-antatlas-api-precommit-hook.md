@@ -1,13 +1,15 @@
 ---
 id: ATL-041
 type: story
-status: todo
+status: done
 priority: p2
 area: ops
 parent: ATL-001
 created: 2026-06-07
 updated: 2026-06-07
+completed: 2026-06-08
 estimate: S
+shippedAs: .githooks/pre-commit + git config core.hooksPath .githooks (one-time setup documented in docs/README.md). Runs pnpm lint+typecheck on staged .ts/.tsx/.js + check_links.py always.
 ---
 
 # ATL-041 — Wire pre-commit git hook in `antatlas-api` for lint + typecheck + check_links

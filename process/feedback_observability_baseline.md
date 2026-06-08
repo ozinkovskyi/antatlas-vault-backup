@@ -4,6 +4,7 @@ description: "API has 0 logger calls today vs 187 in worker — the API surface 
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 You cannot debug what you cannot see. AntAtlas worker has 187 logger calls; the API has 0 (audited 2026-06-07). At pilot scale (5 customers) this is annoying. At paid scale (50 customers) every incident becomes a guessing game, every "it's broken" support ticket starts with "can you describe what you did". Structured observability is a prerequisite for selling to engineering teams — they will run `grep` against your logs in their first 30 days, and an empty log set is a credibility kill.

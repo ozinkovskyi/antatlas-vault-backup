@@ -47,7 +47,7 @@ Every incident was divergence between these. Today's reaper fix (`runReaperLoop`
 
 ## Notes
 
-- **Schema migration deserves a dedicated session** per [[orphan_process_hygiene]] / migration discipline rule. Do NOT bundle with code refactor in the same PR. Order: ATL-054 → ATL-055 → ATL-056 → ATL-057 → ATL-058. Each ATL-056/057 PR independently must keep behavior unchanged so partial deploy is safe.
+- **Schema migration deserves a dedicated session** per [[feedback_schema_migration_discipline]] / migration discipline rule. Do NOT bundle with code refactor in the same PR. Order: ATL-054 → ATL-055 → ATL-056 → ATL-057 → ATL-058. Each ATL-056/057 PR independently must keep behavior unchanged so partial deploy is safe.
 - **No UI changes required** — `RefreshLifecycle.getStatus()` returns the same shape the existing `/confluence/status` + `/github/last-sync` endpoints return today (verified during ATL-056). UI keeps polling, just reads from a saner backend.
 - **Reaper extracted last.** Keep `runReaperLoop` running on the old reaper functions through ATL-056/057; only flip it to `RefreshLifecycle.reconcile()` in ATL-058 once everything else is migrated. This keeps the watchdog alive throughout the migration.
 - **Out of scope for this story** (separate work items):

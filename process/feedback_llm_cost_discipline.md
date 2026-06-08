@@ -4,6 +4,7 @@ description: "AntAtlas margin survives or dies on LLM cost. Rules: prompt cachin
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 LLM spend is the single largest variable cost in AntAtlas's cost model ([[project_pricing_investigation_2026_06]]). At the $390 Team tier, a single uncached 50K-token drafter run for one doc eats meaningful margin. A regression in caching, model selection, or fan-out can flip the unit economics overnight. Treat LLM cost as a first-class engineering invariant, not an optimization to revisit later.

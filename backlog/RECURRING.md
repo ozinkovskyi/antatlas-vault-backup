@@ -16,6 +16,7 @@ The rituals that keep the system honest. Skip these → backlog rots, risks comp
 - [ ] Cash check — runway calc, current burn vs cost-model assumptions ([[project_pricing_investigation_2026_06]]).
 - [ ] Compare last month's [[DONE]] log against roadmap phase plan — drift?
 - [ ] Open `process/feedback_*` memories — any rules being violated systematically?
+- [ ] **Rule re-validation (ATL-038):** review every `feedback_*` memory whose `last_validated` is >90 days old. Either re-validate (bump to today's date) or archive if no longer load-bearing. Surface via: `grep -l "last_validated:" ~/Obsidian/antatlas/process/feedback_*.md | xargs grep -L "last_validated: 2026-0[3-9]"` (adjust window each month).
 - [ ] Ping advisors / open conversations (track in `people/`).
 
 ## Phase exit (per roadmap phase)

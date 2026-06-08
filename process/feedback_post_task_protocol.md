@@ -2,6 +2,7 @@
 name: Post-task protocol
 description: After every implementation task on AntAtlas, run tests + add tests + typecheck + verify trust model + summarize. Auto-advance through ordered backlogs unless the user asks to stop.
 type: feedback
+last_validated: 2026-06-08
 originSessionId: a0951db7-7acd-4f28-971e-a81f8a6e6a5a
 ---
 After completing any implementation task on AntAtlas:

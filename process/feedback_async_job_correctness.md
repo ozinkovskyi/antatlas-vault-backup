@@ -4,6 +4,7 @@ description: "BullMQ job rules: idempotency, bounded fan-out, dedup keys, dead-l
 metadata:
   node_type: memory
   type: feedback
+  last_validated: 2026-06-08
 ---
 
 The worker chain (extractDependencies → buildArchitecture → linkDocsToCode → computeFreshness → generateDocUpdateDraft) is the most correctness-sensitive surface in AntAtlas. Webhook bursts, retries, network blips, and operator restarts all hit it. Build every job as if it will be invoked 3 times for every "logical" trigger — because under retries, network errors, and dedup-key collisions, it will.
