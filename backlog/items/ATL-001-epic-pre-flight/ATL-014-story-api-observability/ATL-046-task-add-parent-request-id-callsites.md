@@ -1,15 +1,17 @@
 ---
 id: ATL-046
 type: task
-status: in-progress
+status: done
 priority: p1
 area: eng
 parent: ATL-014
 created: 2026-06-08
 updated: 2026-06-08
 target: 2026-06-15
+completed: 2026-06-08
 estimate: L
-scopeChange: "2026-06-08 — Principal review absorbed the worker-side producer gap (13 sites) and the 3 already-wrapped API sites. New scope: ship enqueue() boundary wrapper, migrate all 32 producers, delete withParentRequestId. ATL-047 narrows to consumer-side only. Plan: ~/.claude/plans/iridescent-wobbling-petal.md."
+scopeChange: "2026-06-08 — Principal review absorbed the worker-side producer gap (18 sites — survey missed 5) and the 3 already-wrapped API sites. New scope: ship enqueue() boundary wrapper, migrate all 37 producers (19 API + 18 worker), delete withParentRequestId. ATL-047 narrows to consumer-side only."
+shippedAs: "antatlas-api WIP — packages/shared/src/queue/{enqueue.ts,index.ts} + 10-case wrapper tests; 19 API + 18 worker producer migrations to enqueue(); withParentRequestId helper + 3 old tests deleted; observability plugin docstring rewritten to point at the wrapper. End-to-end inbound trace verified live (X-Request-Id → request.completed log carries requestId); outbound payload contract proven via 10/10 wrapper + 667/667 api + 853/853 worker tests."
 ---
 
 # ATL-046 — Ship `enqueue()` boundary wrapper for BullMQ (replaces callsite helper)

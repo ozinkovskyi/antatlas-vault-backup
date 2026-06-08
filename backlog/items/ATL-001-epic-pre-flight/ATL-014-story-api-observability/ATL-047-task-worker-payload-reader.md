@@ -1,30 +1,35 @@
 ---
 id: ATL-047
 type: task
-status: todo
+status: in-progress
 priority: p1
 area: eng
 parent: ATL-014
 created: 2026-06-08
 updated: 2026-06-08
 target: 2026-06-15
-estimate: S
+estimate: M
+scopeChange: "2026-06-08 — ATL-046 absorbed the producer/forwarding side via the shared enqueue() wrapper. This task is now CONSUMER-side only — read parentRequestId from job.data and bind to the logger for the lifetime of each job. Plan: ~/.claude/plans/iridescent-wobbling-petal.md."
 ---
 
 # ATL-047 — Worker reads `parentRequestId` from job payload + binds to logger
 
 ## Why
 
-[[ATL-046-task-add-parent-request-id-callsites]] puts `parentRequestId` on the wire, but it's only useful if the worker side actually reads it and tags every log line of that job with it. Without this task, you can `grep parentRequestId=abc123` in API logs but not in worker logs — chain is broken at the queue boundary.
+[[ATL-046-task-add-parent-request-id-callsites]] puts `parentRequestId` on every payload (via the shared `enqueue()` boundary wrapper) AND auto-forwards it on worker re-enqueues. The remaining gap is consumer-side: each job processor must read `parentRequestId` from `job.data` and bind it to its logger so worker log lines carry the trace key.
 
 ## Definition of Done
 
-- [ ] Job processor wrapper extracts `parentRequestId` from `job.data` and binds it via `logger.child({ parentRequestId })` for the lifetime of the job
-- [ ] Pattern matches what `computeFreshness.ts:32` does today for orgId — copy that shape
-- [ ] If a job re-enqueues a child job, child inherits parent's `parentRequestId` (chain stays unbroken)
-- [ ] Verification: trigger a job from API with known parentRequestId; `grep` worker logs for that ID and see ≥3 log lines (start, mid, end of job)
+- [ ] New `packages/worker/src/lib/logger.ts` exports `sharedLogger(jobName, job)` that returns a pino child with `{ jobName, jobId, orgId, parentRequestId }` bound (orgId + parentRequestId read from `job.data`)
+- [ ] Every job processor replaces its per-file `pino({ name })` with `sharedLogger(...)` — pattern matches what's already done in API for `request.log.child({ requestId })`
+- [ ] Verification: trigger any chain from API with known parentRequestId; `grep` worker logs for that ID and see log lines from every worker stage that touched the chain
+
+## Out of scope
+
+- Forwarding `parentRequestId` from a worker re-enqueue (already done by [[ATL-046-task-add-parent-request-id-callsites]]'s `enqueue()` wrapper via `{ parentJob: job }`)
+- Producer-side changes (also covered by ATL-046)
 
 ## Linked
 
 - [[ATL-014-story-api-observability]] (parent story)
-- [[ATL-046-task-add-parent-request-id-callsites]] (writer side)
+- [[ATL-046-task-add-parent-request-id-callsites]] (producer + forwarding side)
