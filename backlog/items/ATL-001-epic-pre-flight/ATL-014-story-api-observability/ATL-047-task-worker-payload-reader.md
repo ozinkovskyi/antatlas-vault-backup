@@ -1,15 +1,17 @@
 ---
 id: ATL-047
 type: task
-status: in-progress
+status: done
 priority: p1
 area: eng
 parent: ATL-014
 created: 2026-06-08
 updated: 2026-06-08
 target: 2026-06-15
+completed: 2026-06-08
 estimate: M
-scopeChange: "2026-06-08 — ATL-046 absorbed the producer/forwarding side via the shared enqueue() wrapper. This task is now CONSUMER-side only — read parentRequestId from job.data and bind to the logger for the lifetime of each job. Plan: ~/.claude/plans/iridescent-wobbling-petal.md."
+scopeChange: "2026-06-08 — ATL-046 absorbed the producer/forwarding side via the shared enqueue() wrapper. This task narrowed to CONSUMER-side: read parentRequestId from job.data and bind to the logger for the lifetime of each job."
+shippedAs: "antatlas-api WIP — packages/worker/src/lib/logger.ts (baseLogger + sharedLogger with per-name memoisation) + 6-case test. Migrated all 24 worker files (14 job processors get function-scope sharedLogger shadow; 10 non-job + helper files get baseLogger swap). Bonus: every worker logger now inherits REDACT_PATHS from @antatlas/shared via createLogger, closing the previously-quiet redaction-miss surface where 24 bare pino instances ignored the shared config. 868/868 worker tests + typecheck clean."
 ---
 
 # ATL-047 — Worker reads `parentRequestId` from job payload + binds to logger

@@ -1,14 +1,16 @@
 ---
 id: ATL-014
 type: story
-status: in-progress
+status: done
 priority: p1
 area: eng
 parent: ATL-001
 created: 2026-06-07
-updated: 2026-06-07
+updated: 2026-06-08
 target: 2026-06-15
+completed: 2026-06-08
 estimate: S
+shippedAs: "Cascade-closed 2026-06-08 — all 4 child tasks done: ATL-046 (enqueue() boundary wrapper, 37 producers migrated) + ATL-047 (worker sharedLogger, 24 files migrated, redaction normalised) + ATL-048 (ESLint no-console + structural grep guards locking in 046+047 posture) + ATL-049 (5 high-value handler action logs). API observability is structurally complete on both producer + consumer sides and structurally enforced at lint time. Pre-flight exit gate item ✅."
 partialShippedAs: "antatlas-api dd4f6af — foundation: shared logger + Fastify plugin + withParentRequestId on 3/19 .add() sites. Remainder: 16 sites + worker-side reader + ESLint guard + 5 high-value handler logs"
 ---
 

@@ -1,14 +1,16 @@
 ---
 id: ATL-049
 type: task
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-014
 created: 2026-06-08
 updated: 2026-06-08
 target: 2026-06-15
+completed: 2026-06-08
 estimate: S
+shippedAs: "antatlas-api WIP — 5 explicit handler action logs (org.create in routes/orgs.ts, repo.refresh in routes/repos.ts, freshness.refresh in routes/freshness.ts, proposal.approve + proposal.dismiss in routes/proposals.ts, webhook.github.received in routes/github.ts). All route through request.log (or fastify.log for pre-auth webhook) so redaction + requestId binding apply. 667/667 api tests pass — preserved the J1 webhook test contract by keeping the existing message + eventType field while adding the new action: field. ATL-049 was the org.member.add half couldn't be implemented because no standalone endpoint exists; covered by 5 distinct handlers per the spirit of the DoD."
 ---
 
 # ATL-049 — Explicit action logs on 5 high-value handlers

@@ -1,14 +1,14 @@
 ---
 id: ATL-015
 type: story
-status: todo
+status: in-progress
 priority: p1
 area: eng
 parent: ATL-001
 created: 2026-06-07
-updated: 2026-06-07
+updated: 2026-06-08
 target: 2026-06-18
-estimate: M
+estimate: L
 ---
 
 # ATL-015 — Job Dedup Keys (audit every `.add()` call, add deterministic `jobId`)

@@ -48,8 +48,7 @@ _(WIP limit: 3 stories+tasks, epics excluded)_
 |---|---|---|---|---|
 | [[ATL-006-story-phase-c-ein-bank-stripe\|ATL-006]] | Phase C — EIN + Mercury + Stripe (story) | legal | p1 | in-progress (EIN ETA Jul 1-10, Atlas-managed) |
 | [[ATL-050-task-ein-receive-from-atlas\|ATL-050]] | └─ Receive EIN from IRS via Stripe Atlas | legal | p1 | in-progress (waiting) |
-| [[ATL-014-story-api-observability\|ATL-014]] | API observability (3 tasks open: 047/048/049; 046 ✅) | eng | p1 | in-progress |
-| [[ATL-047-task-worker-payload-reader\|ATL-047]] | └─ Worker sharedLogger (consumer-side) | eng | p1 | in-progress |
+| [[ATL-015-story-job-dedup-keys\|ATL-015]] | Job dedup keys (deterministic jobId on every `.add()`) | eng | p1 | in-progress |
 
 ## Up Next (this week — sprint scope)
 
@@ -57,10 +56,6 @@ Pre-flight focus — see [[pre-flight-2026-06-01_2026-06-21]] for full sprint pl
 
 | ID | Title | Area | Priority |
 |---|---|---|---|
-| [[ATL-047-task-worker-payload-reader\|ATL-047]] | Worker reads `parentRequestId` + binds to logger (consumer-side; producer side done by ATL-046) | eng | p1 |
-| [[ATL-048-task-eslint-no-console-guard\|ATL-048]] | ESLint no-console + wrapper-only-producer grep (under ATL-014) | eng | p1 |
-| [[ATL-049-task-handler-action-logs\|ATL-049]] | 5 high-value handler action logs (under ATL-014) | eng | p1 |
-| [[ATL-015-story-job-dedup-keys\|ATL-015]] | Job dedup keys — `jobIdSeed` slot on `enqueue()` wrapper | eng | p1 |
 | [[ATL-022-story-postgres-rls-rollout\|ATL-022]] | Postgres RLS rollout — MCP-relevant tables | eng | p1 |
 | [[ATL-010-story-icp-prospect-list\|ATL-010]] | Build ICP-targeted prospect list of 30 | gtm | p1 |
 | [[ATL-016-story-zod-schema-scaffolding\|ATL-016]] | Zod schemas at process/trust boundaries | eng | p2 |
@@ -100,6 +95,10 @@ MCP stack — ambitious for 13 remaining days. Likely candidate for slip into [[
 
 ## Recently Done
 
+- 2026-06-08 — **[[ATL-014-story-api-observability|ATL-014]] STORY CASCADE-CLOSED** — API Observability. All 4 child tasks (046+047+048+049) done same day; producer + consumer halves shipped + structurally enforced at lint time; Pre-flight exit gate ✅.
+- 2026-06-08 — [[ATL-049-task-handler-action-logs|ATL-049]] — 5 explicit action logs (org.create / repo.refresh / freshness.refresh / proposal.approve+dismiss / webhook.github.received). 667/667 api tests stay green.
+- 2026-06-08 — [[ATL-048-task-eslint-no-console-guard|ATL-048]] — ESLint `no-console` + structural grep guards. Stood up the monorepo's first ESLint surface (flat config, ESLint 9 + typescript-eslint 8) with `no-console: error` scoped to lib code + overrides for tests/scripts/eval; added `scripts/lint-guards.sh` enforcing the 2 structural invariants deferred from ATL-046 + ATL-047 (no `queue.add(JOBS.…)` bypassing `enqueue()`; no bare `pino({…})` outside `lib/logger.ts`). Fixed 3 lib-code console call sites (audit.ts, opsAlerts.ts, scheduler.ts) — all redaction-bypassing. 3/3 negative cases fire correctly.
+- 2026-06-08 — [[ATL-047-task-worker-payload-reader|ATL-047]] — Worker `sharedLogger`. Built `packages/worker/src/lib/logger.ts` (`baseLogger` memoised per name + `sharedLogger(name, job)` binding `{jobId, orgId, parentRequestId}`); migrated all 24 worker files (14 job processors get function-scope shadow; 10 non-job files get file-level swap). Bonus: every worker logger now inherits `REDACT_PATHS` from `@antatlas/shared`, closing a quiet redaction-miss surface. 868/868 tests.
 - 2026-06-08 — [[ATL-046-task-add-parent-request-id-callsites|ATL-046]] — `enqueue()` boundary wrapper for BullMQ. Shipped `packages/shared/src/queue/enqueue.ts` + 10-case tests + 37-site migration across api+worker (originally scoped 16; Principal review absorbed 3 already-wrapped + 18 worker re-enqueue sites). `withParentRequestId` deleted. End-to-end inbound trace verified live; outbound contract covered by 10+667+853 tests.
 - 2026-06-08 — (reorg) — Backlog restructured into epic > story > task hierarchy. `items/{todo,in-progress,done}/` flat-status split (2026-06-07 + 2026-06-08) replaced by `items/ATL-NNN-epic-<slug>/ATL-NNN-story-<slug>/ATL-NNN-task-<slug>.md`. Status lives in frontmatter only. `standup_data.sh` walks recursively. Cascade close: tasks-done → story-done → epic-done (epic dir moves to `archive/`). ATL-014 atomized into 4 tasks (046-049); ATL-006 into 3 tasks (050-052). Convention captured in [[feedback_backlog_system]].
 - 2026-06-08 — [[ATL-009-story-engine-redesign-c1-c2-c3|ATL-009]] — Engine Redesign C.1/C.2/C.3 — AUDIT CLOSE. Already on main via `b251217` (migration squash) + `2980191` (Confluence fingerprint backfill) + `0589e1f` (retention reaper dry-run). Sibling [[ATL-008-story-engine-redesign-b1-b2|ATL-008]] demoted to p3 + re-parented under [[ATL-002-epic-first-contact|ATL-002]].
