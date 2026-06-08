@@ -30,7 +30,7 @@ Synced with [[project_roadmap_to_paid_2026_06|roadmap]] (5 phases, 22 weeks, tar
 - **Cascade close + move**: when a task is `done` → mv to `<story-dir>/done/`. When all tasks under a story are done → close + mv story to `<epic-dir>/done/`. When all stories under an epic are done → mv epic to top-level `archive/`. `standup_data.sh` + `backlog_audit.sh` surface cascade candidates automatically and exclude both `archive/` AND `done/` from scans.
 - **Wikilinks** resolve by basename across the tree — `[[ATL-014-story-api-observability]]` finds the file regardless of how deep it's nested. Short form `[[ATL-014]]` also works as long as the prefix is unique.
 - **Sprints** live in [[sprints]]: one file per phase under `sprints/current/`, rotated to `sprints/past/` on exit. One sprint = one roadmap phase. Current: [[pre-flight-2026-06-01_2026-06-21]].
-- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-053**.
+- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-063**.
 - **Priority**: `p0` (drop everything) · `p1` (this week) · `p2` (this month) · `p3` (eventually).
 - **Area**: `eng` · `product` · `gtm` · `legal` · `ops` · `fundraising`.
 - **WIP limit**: ≤3 stories `in-progress` at once (epics don't count). If at limit, finish or pause one first.
@@ -83,8 +83,10 @@ MCP stack — ambitious for 13 remaining days. Likely candidate for slip into [[
 
 | ID | Title | Area | Priority | Epic |
 |---|---|---|---|---|
+| [[ATL-053-story-refresh-lifecycle-aggregate\|ATL-053]] | RefreshLifecycle aggregate — single owner for refresh chain state (5 tasks ATL-054…058) | eng | p1 | ATL-003 |
 | [[ATL-012-story-sept-sla-gate-decision\|ATL-012]] | Sept 1 SLA gate decision — Path A/B/C | gtm | p2 | ATL-003 |
 | [[ATL-013-story-llm-cost-audit\|ATL-013]] | LLM cost audit — actuals vs cost-model | eng/gtm | p2 | ATL-003 |
+| [[ATL-059-story-multi-region-refresh-readiness\|ATL-059]] | Multi-region refresh chain readiness (3 tasks ATL-060…062) | eng | p3 | ATL-005 |
 
 ## Blocked
 
