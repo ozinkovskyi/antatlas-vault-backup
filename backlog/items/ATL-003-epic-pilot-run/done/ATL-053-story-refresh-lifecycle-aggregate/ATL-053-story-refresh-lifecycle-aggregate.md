@@ -1,14 +1,16 @@
 ---
 id: ATL-053
 type: story
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-003
 created: 2026-06-08
 updated: 2026-06-08
+completed: 2026-06-08
 target: 2026-07-20
 estimate: L
+shippedAs: "RefreshLifecycle aggregate shipped end-to-end. ATL-054 (ADR-002 design) + ATL-055 (module + getStatus/advance/finish/reconcile + tests) + ATL-056 (API routes migrated; cancel route ≤10 lines) + ATL-057 (workers wrapWithLifecycle + chain-hop parentSyncJobId forwarding + scope-agnostic runWithOrgLock.onDropped) + ATL-058 (8 ConfluenceConnection.sync* chain-state columns dropped; reapStuckSyncs reduced to no-op stub; runReaperLoop now calls RefreshLifecycle.reconcile()). Single source of truth = sync_jobs row. The 4-disagreeing-sources-of-truth fragmentation that caused 2026-06-08's three 'Refresh hangs' incidents is now architecturally impossible. Watchdog (runReaperLoop at 60s/5min) retained as a defence-in-depth bound."
 ---
 
 # ATL-053 — RefreshLifecycle aggregate (single owner for refresh chain state)

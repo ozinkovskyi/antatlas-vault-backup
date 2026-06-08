@@ -1,15 +1,16 @@
 ---
 id: ATL-058
 type: task
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-053
 created: 2026-06-08
 updated: 2026-06-08
+completed: 2026-06-08
 target: 2026-07-20
 estimate: M
-sessionNote: "2026-06-08 — execution stopped at pre-flight grep gate: 91 non-test references to sync_* columns remain (route reads + worker chain-hop writes + onDropped callback + UI couples to /confluence/status response shape). Realistic scope is ~3-4h, not the half-day originally estimated — deserves dedicated session per CLAUDE.md migration discipline rule. Specific work breakdown for next session: (1) migrate /api/v1/confluence/status route to compose response from RefreshLifecycle.getStatus() + ConfluenceConnection (non-sync fields) — shape MUST be byte-identical; (2) migrate /api/v1/github/last-sync similarly; (3) migrate linkDocsToCode.ts (lines 47, 83, 345) + computeFreshness.ts (lines 99, 135, 794) terminal writes to refreshLifecycle.advance/finish — parentSyncJobId added to schemas (extractDependencies, buildArchitecture, linkDocsToCode, computeFreshness); (4) migrate runWithOrgLock.ts onDropped callback + worker/index.ts:84-88 from ConfluenceConnection.update to refreshLifecycle.finish; (5) audit ingestConfluence.ts internal sync_* writes — page progress (syncPageTotal/Processed) + syncErrorSummary may need new home in sync_jobs as JSON metadata column, OR drop along with columns if unused by UI; (6) verify UI doesn't break with manual smoke; (7) apply 3 migrations (CREATE VIEW + backfill + DROP COLUMNS); (8) collapse reapStuckSyncs + reapStuckSyncJobs into RefreshLifecycle.reconcile call. Today's watchdog (runReaperLoop + tightened thresholds) bounds blast radius during the wait."
+shippedAs: "8 ConfluenceConnection chain-state columns dropped (syncStage, syncStartedAt, syncFinishedAt, syncError, syncErrorSummary, syncCancelRequestedAt, syncDroppedAt, syncDroppedReason). 2 columns preserved (syncPageTotal, syncPageProcessed — per-page progress, not chain state). Worker chain-hops now forward parentSyncJobId end-to-end; ingestConfluence + linkDocsToCode + computeFreshness wrapped with wrapWithLifecycle; runWithOrgLock.onDropped scope-agnostic and routes through refreshLifecycle.finish; /api/v1/confluence/status projects ChainStatus into the legacy wire-shape (syncErrorSummary + syncDroppedAt + syncDroppedReason collapsed to null — UI degrades gracefully via stage='dropped'). reapStuckSyncs reduced to no-op stub; runReaperLoop signature changed from (PrismaClient) to (RefreshLifecycle) and calls lifecycle.reconcile() — single sweep counter. Migration applied: 20260608170000_drop_confluence_sync_state. Final state: 0 Prisma reads/writes against dropped columns; 26 surviving refs are doc-comments + wire-shape projection keys. Tests: shared 800/1 (pre-existing orgMember), api 664/0, worker 875/1 (pre-existing docEditRoundTrip). API /health 200 after pnpm dev:restart."
 ---
 
 # ATL-058 — Schema contraction: drop ConfluenceConnection.sync* columns
