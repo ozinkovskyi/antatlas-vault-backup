@@ -1,14 +1,16 @@
 ---
 id: ATL-017
 type: story
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-001
 created: 2026-06-07
 updated: 2026-06-07
+completed: 2026-06-08
 target: 2026-06-13
 estimate: M
+shippedAs: packages/mcp scaffold shipped on feat/mcp-implementation (commit 3c0707c). Fastify v5 + @modelcontextprotocol/sdk; subdomain extraction (15 reserved subdomains, 404 fail-closed, /healthz skipped); /healthz contract locked at scaffold time (status/dbOk/redisOk/mcpSdkVersion/processUptime/processStartedAt/processPid/subdomainCacheSize=0); Prisma singleton in lib/prisma.ts + Guard 4 added to scripts/lint-guards.sh (api+mcp scope; worker excluded pending migration story). Root files updated (package.json scripts, scripts/service.sh accepts mcp, docker-compose.yml has commented postgres-replica stanza). No tools registered yet (503 stubs); ATL-018 wires PAT auth, ATL-019 ships tools. 34 tests across 3 test files.
 ---
 
 # ATL-017 — Scaffold `packages/mcp` (HTTP/SSE + stdio transports, health check, no tools yet)

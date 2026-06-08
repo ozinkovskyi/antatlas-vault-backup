@@ -30,7 +30,7 @@ Synced with [[project_roadmap_to_paid_2026_06|roadmap]] (5 phases, 22 weeks, tar
 - **Cascade close + move**: when a task is `done` → mv to `<story-dir>/done/`. When all tasks under a story are done → close + mv story to `<epic-dir>/done/`. When all stories under an epic are done → mv epic to top-level `archive/`. `standup_data.sh` + `backlog_audit.sh` surface cascade candidates automatically and exclude both `archive/` AND `done/` from scans.
 - **Wikilinks** resolve by basename across the tree — `[[ATL-014-story-api-observability]]` finds the file regardless of how deep it's nested. Short form `[[ATL-014]]` also works as long as the prefix is unique.
 - **Sprints**: one file per phase under `sprints/current/`, rotated to `sprints/past/` on exit. One sprint = one roadmap phase. Current: [[pre-flight-2026-06-01_2026-06-21]].
-- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-064**.
+- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-071**.
 - **Priority**: `p0` (drop everything) · `p1` (this week) · `p2` (this month) · `p3` (eventually).
 - **Area**: `eng` · `product` · `gtm` · `legal` · `ops` · `fundraising`.
 - **WIP limit**: ≤3 stories `in-progress` at once (epics don't count). If at limit, finish or pause one first.
@@ -71,6 +71,13 @@ MCP stack — ambitious for 13 remaining days. Likely candidate for slip into [[
 | [[ATL-019-story-mcp-core-tools\|ATL-019]] | MCP core tools | p1 |
 | [[ATL-020-story-mcp-cache-invalidation\|ATL-020]] | MCP cache invalidation | p2 |
 | [[ATL-021-story-mcp-customer-onboarding\|ATL-021]] | MCP customer onboarding | p1 |
+| [[ATL-064-story-mcp-response-envelope-contract\|ATL-064]] | MCP response envelope contract (lock-at-MVP, chain-health surface) | p1 |
+| [[ATL-065-story-mcp-capabilities-discovery\|ATL-065]] | `list_capabilities()` + tool name versioning convention | p1 |
+| [[ATL-066-story-mcp-customer-rule-artifacts\|ATL-066]] | Customer AI client rule artifacts (Cursor / Claude Code / Cline / Windsurf) | p1 |
+| [[ATL-067-story-mcp-token-savings-measurement\|ATL-067]] | Empirical token-savings measurement (pilot pitch anchor) | p1 |
+| [[ATL-068-story-mcp-pg-read-replica-prep\|ATL-068]] | PG read-replica routing prep for `packages/mcp` | p2 |
+| [[ATL-069-story-mcp-load-test-harness\|ATL-069]] | MCP load test harness (SSE + cache + rate limit verification) | p2 |
+| [[ATL-070-story-mcp-pat-rotation-ux\|ATL-070]] | PAT rotation UX (rotate-without-revoke + 7-day grace) | p2 |
 | [[ATL-011-story-sales-partner-pipeline\|ATL-011]] | Sales partner pipeline | p2 |
 
 ## Next sprint candidates (ATL-002 First Contact)

@@ -45,10 +45,10 @@ Today's bound is **defensive-correct** for the 1-installation / 2-chain case we 
 
 ## Definition of Done
 
-- [ ] **ADR-007** documents the protocol: per-side `sync_jobs` rows + composite `RefreshAggregate` derived state, ErrorPolicy interface, typed `ChainStage` state machine, multi-installation semantics ([[ATL-064-task-adr-chain-coordination-v2]])
-- [ ] **Schema split**: one `sync_jobs` row per (orgId, scope, sourceId). `scope` becomes `"confluence" | "github_installation" | "<future>"` instead of just `"org"`. New `RefreshAggregate` row groups them by `refreshTriggerId`. ([[ATL-065-task-schema-per-side-rows]])
-- [ ] **ErrorPolicy interface**: each worker handler declares `policy: { transient: ErrorMatcher[], lifecycleFailure: ErrorMatcher[], default: "transient" | "permanent" }`. `wrapWithLifecycle` consults the policy before writing to `sync_jobs.status`. ([[ATL-066-task-error-policy-interface]])
-- [ ] **ChainStage state machine**: TypeScript-level `Stage.canTransitionTo(other)` API replaces `Set<Stage>` constants. Illegal transitions caught at compile time, not runtime. ([[ATL-067-task-chain-stage-state-machine]])
+- [ ] **ADR-007** documents the protocol: per-side `sync_jobs` rows + composite `RefreshAggregate` derived state, ErrorPolicy interface, typed `ChainStage` state machine, multi-installation semantics (task `adr-chain-coordination-v2` — created when story activates; ID assigned then)
+- [ ] **Schema split**: one `sync_jobs` row per (orgId, scope, sourceId). `scope` becomes `"confluence" | "github_installation" | "<future>"` instead of just `"org"`. New `RefreshAggregate` row groups them by `refreshTriggerId`. (task `schema-per-side-rows` — created when story activates)
+- [ ] **ErrorPolicy interface**: each worker handler declares `policy: { transient: ErrorMatcher[], lifecycleFailure: ErrorMatcher[], default: "transient" | "permanent" }`. `wrapWithLifecycle` consults the policy before writing to `sync_jobs.status`. (task `error-policy-interface` — created when story activates)
+- [ ] **ChainStage state machine**: TypeScript-level `Stage.canTransitionTo(other)` API replaces `Set<Stage>` constants. Illegal transitions caught at compile time, not runtime. (task `chain-stage-state-machine` — created when story activates)
 - [ ] **Multi-installation tests**: 3-writer race test (2 GitHub installations + 1 Confluence) passes without `onTerminalRace` warnings or premature closure
 - [ ] **Backward-compat shim**: existing `RefreshLifecycle` surface preserved during migration; CI lint Guard 3 retired only after the state machine + per-side rows are live
 - [ ] **No regression** in today's behavior under single-installation orgs

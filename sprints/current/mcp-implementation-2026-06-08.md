@@ -1,0 +1,103 @@
+---
+sprint: mcp-implementation
+epic: ATL-001
+window: 2026-06-08 to 2026-06-29
+status: active
+created: 2026-06-08
+updated: 2026-06-08
+branch: feat/mcp-implementation
+---
+
+# Sprint: MCP Implementation (Jun 8 – Jun 29, 2026)
+
+Focused engineering push within the [[pre-flight-2026-06-01_2026-06-21|Pre-flight sprint]] to ship the AntAtlas MCP server end-to-end. **Multi-session work; not completable in a single Claude session.**
+
+Branch: `feat/mcp-implementation`.
+
+## Goal
+
+Ship `packages/mcp` as a working, tested, deployment-ready service:
+- Customer connects at `<orgSlug>.mcp.antatlas.dev` with a PAT
+- Three tools available: `search_docs`, `get_doc`, `check_doc_freshness`
+- Response envelope locked-at-MVP (forward-compat)
+- PG read-replica routing wired (deploy-deferred)
+- Customer rule artifacts shipped for Cursor / Claude Code / Cline / Windsurf
+- Empirical token-savings measurement on a real codebase
+- All flows covered by tests + load tests verify capacity claims
+
+## Definition of "ready to ship"
+
+- [ ] All 14 stories below moved to `done`
+- [ ] Full test suite green (shared + api + worker + mcp + load tests)
+- [ ] Manual end-to-end smoke: PAT created in dashboard → pasted into Claude Code → `search_docs` returns ranked snippets with freshness state → AI rule fires on stale doc → behavior change observed
+- [ ] Token-savings measurement chart in `docs/mcp/methodology/`
+- [ ] PR ready to merge into `main` after review
+
+## Stories in scope
+
+### Phase 1 — Foundation (must ship first)
+
+| ID | Title | Priority | Estimate |
+|---|---|---|---|
+| [[ATL-022-story-postgres-rls-rollout\|ATL-022]] | Postgres RLS rollout (MCP-relevant tables) | p1 | M |
+| [[ATL-017-story-mcp-package-scaffold\|ATL-017]] | Scaffold `packages/mcp` (+ ATL-068 read-replica routing integrated) | p1 | M |
+| [[ATL-068-story-mcp-pg-read-replica-prep\|ATL-068]] | PG read-replica routing prep (integrated with ATL-017) | p2 | S |
+
+### Phase 2 — Auth + Forward-compat contracts
+
+| ID | Title | Priority | Estimate |
+|---|---|---|---|
+| [[ATL-018-story-mcp-pat-auth\|ATL-018]] | PAT auth + subdomain routing | p1 | M |
+| [[ATL-064-story-mcp-response-envelope-contract\|ATL-064]] | Response envelope contract (lock-at-MVP, chain-health surface) | p1 | S |
+| [[ATL-065-story-mcp-capabilities-discovery\|ATL-065]] | `list_capabilities()` + tool name versioning convention | p1 | S |
+
+### Phase 3 — Core tools
+
+| ID | Title | Priority | Estimate |
+|---|---|---|---|
+| [[ATL-019-story-mcp-core-tools\|ATL-019]] | MCP core tools: `search_docs` / `get_doc` / `check_doc_freshness` (consumes envelope from ATL-064) | p1 | L |
+| [[ATL-020-story-mcp-cache-invalidation\|ATL-020]] | Cache invalidation via Redis pub/sub | p2 | S |
+
+### Phase 4 — Customer surface
+
+| ID | Title | Priority | Estimate |
+|---|---|---|---|
+| [[ATL-021-story-mcp-customer-onboarding\|ATL-021]] | Dashboard PAT UI + config snippets + docs page | p1 | M |
+| [[ATL-070-story-mcp-pat-rotation-ux\|ATL-070]] | PAT rotation UX (rotate + 7-day grace) | p2 | S |
+| [[ATL-066-story-mcp-customer-rule-artifacts\|ATL-066]] | Customer AI client rule artifacts | p1 | M |
+
+### Phase 5 — Validation
+
+| ID | Title | Priority | Estimate |
+|---|---|---|---|
+| [[ATL-069-story-mcp-load-test-harness\|ATL-069]] | Load test harness (SSE + cache + rate limit) | p2 | M |
+| [[ATL-067-story-mcp-token-savings-measurement\|ATL-067]] | Empirical token-savings measurement (7-day dogfood) | p1 | S |
+| [[ATL-043-story-mcp-self-dogfood\|ATL-043]] | Self-MCP dogfood integration | p3 | S |
+
+## Execution rules (per user direction)
+
+- **One task = one commit.** Each story closes with a focused commit on `feat/mcp-implementation`.
+- **Tests cover each flow thoroughly RIGHT AFTER the task.** Not deferred. Not "TODO".
+- **Stop only when everything is workable, tested, and ready to ship.**
+- **Plan mode** for each task before execution.
+
+## Realistic phasing across Claude sessions
+
+This sprint will span **5–7 focused sessions** (not one). Per-session targets:
+
+| Session | Target | Why split |
+|---|---|---|
+| 1 (today) | Phase 1: ATL-022 RLS + ATL-017 scaffold + ATL-068 routing | Foundation; ATL-022 alone is a schema migration that deserves its own focus (per CLAUDE.md migration discipline) |
+| 2 | Phase 2: ATL-018 PAT + ATL-064/065 (envelope + capabilities) | Auth + forward-compat contracts go together — they shape every tool's surface |
+| 3 | Phase 3: ATL-019 (3 tools) + ATL-020 (cache) | Core feature delivery |
+| 4 | Phase 4a: ATL-021 (dashboard) + ATL-070 (rotation) | Dashboard work; cross-package (api + app) |
+| 5 | Phase 4b: ATL-066 (rule artifacts) | Customer-facing UX + Loom demo |
+| 6 | Phase 5a: ATL-069 (load tests) | Validation + capacity verification |
+| 7 | Phase 5b: ATL-067 measurement + ATL-043 dogfood | Empirical measurement requires 7 days of usage — calendar-bound, not session-bound |
+
+## Exit gate
+
+- All 14 stories `done`
+- PR merged to `main`
+- Token-savings chart published to docs
+- One operating customer (could be self via [[ATL-043-story-mcp-self-dogfood|dogfood]]) demonstrably using all 3 tools with a paid PAT
