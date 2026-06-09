@@ -6,7 +6,7 @@ priority: p1
 area: gtm
 parent: ATL-001
 created: 2026-06-08
-updated: 2026-06-08
+updated: 2026-06-09
 target: 2026-06-21
 estimate: S
 ---
@@ -25,23 +25,43 @@ Source: Principal review on MCP architecture, 2026-06-08 (Staff Engineer + Desig
 
 ### Measurement setup
 
-- [ ] Dogfood `antatlas-api` (200+ files, ~50 docs in Confluence-equivalent) for 7 days using:
-  - **Control:** Claude Code WITHOUT antatlas-mcp registered; full Confluence-page-dump on doc references
-  - **Treatment:** Claude Code WITH antatlas-mcp registered + the [[ATL-066-story-mcp-customer-rule-artifacts|ATL-066 rule artifacts]] in place
-- [ ] Repeat on `cc_app` (smaller, React app) and `todo-api` (tiny, single-file Express) for variety
-- [ ] Instrument both runs to log: input tokens per session, doc-page tokens specifically, total session count
+- [ ] **(User-action, calendar-bound)** Dogfood `antatlas-api` for 7 days. Control = no MCP, full Confluence-page-dump. Treatment = MCP + ATL-066 rules. Setup guide: `docs/mcp/dogfood-setup.md`. Observation log template: `docs/mcp/dogfood-observation-log.md`.
+- [ ] **(User-action, calendar-bound)** Repeat on `cc_app` + `todo-api` for variety.
+- [x] **Instrumentation on the treatment side**: `mcp_usage_events` table (from [[ATL-019-story-mcp-core-tools]]) records every MCP call with inputTokens + outputTokens + cached flag. `pnpm --filter @antatlas/api savings-report` CLI (Session 10 commit `943a6eb`) aggregates per-day with the shared savings formula.
 
 ### Outputs
 
-- [ ] **The chart** — one image: tokens-per-AI-session before vs after, with % reduction labeled. Goes on the landing page + sales deck + onboarding docs.
-- [ ] **The line** — one sentence with dollar value: "On `antatlas-api`, MCP cut Anthropic input costs by X% (avg $Y/dev/day saved)." Memorizable; usable in cold pitch.
-- [ ] Methodology write-up: `docs/mcp/methodology/token-savings-2026-06.md`. Reproducible. Includes raw session logs (redacted).
-- [ ] Add to dashboard widget from [[ATL-021-story-mcp-customer-onboarding]]: "Your MCP usage this month: X queries, ~$Y saved (based on antatlas methodology)"
+- [ ] **The chart** — one image: tokens-per-AI-session before vs after. Generate via `pnpm savings-report --format csv` + spreadsheet plot after the dogfood run; save to `docs/mcp/methodology/charts/`. **Awaiting dogfood data.**
+- [ ] **The line** — one sentence with $value. Template lives at `docs/mcp/methodology/token-savings-2026-06.md` §4.5 (placeholder). **Awaiting dogfood data.**
+- [x] **Methodology write-up** — `docs/mcp/methodology/token-savings-2026-06.md` (Session 10 commit `df2fb6f`). Reproducibility section has the exact commands. Results section has placeholder rows the user fills in after the dogfood.
+- [x] **Dashboard widget shows ~$ saved** — already shipped in Session 7 (`827e617` antatlas-app `McpUsagePanel.tsx` `data-testid="mcp-usage-saved"`). Reads from `/api/v1/usage/mcp` which now uses the shared `computeSavedTokens` + `computeSavedUsdMicros` (Session 10 refactor).
 
 ### Honest reporting
 
-- [ ] If the savings are <20%, REPORT THAT. Don't hide bad results — the architecture is correct; if savings are modest at MVP snippet quality, that's pgvector + reranker territory (Phase 2). Use the data to inform Phase 2 priority.
-- [ ] If the savings are >50%, validate against a SECOND codebase before publishing — token measurements can be artifacts of one codebase's doc shape.
+- [x] The methodology doc §5 explicitly documents the <20% / >50% reporting triggers from this DoD so the post-dogfood handoff doesn't lose the rule.
+- [ ] **(User-action, post-dogfood)** Apply the triggers when the numbers come in.
+
+## Close note (2026-06-09 — partial, awaiting dogfood)
+
+**Harness + methodology + script shipped in Session 10.** Story stays `status: todo` until the 7-day dogfood window completes and the headline number + chart land.
+
+| Commit | What |
+|---|---|
+| `943a6eb` (api) | `packages/shared/src/mcp/savingsConstants.ts` — DRY constants (`AVG_FULL_DOC_TOKENS=5000`, `SONNET_INPUT_MICROS_PER_TOKEN=3`) + `computeSavedTokens` + `computeSavedUsdMicros`. `usageMcp.ts` refactored to import (5/5 regression tests still pass). New `packages/api/src/scripts/mcpSavingsReport.ts` CLI: `pnpm --filter @antatlas/api savings-report -- --org-slug <slug> --since YYYY-MM-DD --format markdown\|csv`. 9 new unit tests on aggregation + formula + format. |
+| `df2fb6f` (api) | `docs/mcp/methodology/token-savings-2026-06.md` reproducibility write-up with §4 Results placeholder rows waiting for the dogfood run. |
+
+**Already shipped in earlier sessions:**
+- Dashboard widget `~$ saved` — Session 7 (`827e617`).
+- Treatment-side instrumentation `mcp_usage_events` — Session 4 (ATL-019).
+- 4 client setup guides under `docs/mcp/clients/` — Session 8 (ATL-066).
+
+**Outstanding (user-action, calendar-bound — 7 days):**
+- Wire your own Claude Code per `docs/mcp/dogfood-setup.md` (paired with ATL-043).
+- Run normal dev work for 7 days. Fill `docs/mcp/dogfood-observation-log.md` daily.
+- After day 7: run `pnpm savings-report` for each org slug. Paste output into methodology doc §4. Write the headline sentence in §4.5. Generate the chart from the CSV output and save to `docs/mcp/methodology/charts/`. Repeat on cc_app + todo-api if antatlas-api results > 50%.
+- Apply the <20% / >50% honest-reporting triggers documented in methodology §5.
+
+**Re-open after dogfood**: flip status → `done`, append DONE.md entry, file follow-up landing-page integration story.
 
 ## Notes
 

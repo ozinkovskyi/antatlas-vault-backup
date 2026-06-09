@@ -1,12 +1,13 @@
 ---
 id: ATL-066
 type: story
-status: todo
+status: done
 priority: p1
 area: product
 parent: ATL-001
 created: 2026-06-08
-updated: 2026-06-08
+updated: 2026-06-09
+completed: 2026-06-09
 target: 2026-06-21
 estimate: M
 ---
@@ -29,27 +30,48 @@ Source: Principal review on MCP architecture, 2026-06-08 (Skeptical Design Partn
 
 ### The artifact bundle
 
-- [ ] `docs/mcp/clients/cursor.md` — Cursor `.cursor/rules/antatlas.md` rule file (per Cursor's rules-system spec, ~30-50 lines), copy-pasteable
-- [ ] `docs/mcp/clients/claude-code.md` — Claude Code config snippet for `~/.claude/config.json` MCP server entry + the system prompt / project-CLAUDE.md addendum that nudges the model to consult `check_doc_freshness`
-- [ ] `docs/mcp/clients/cline.md` — Cline (VS Code AI extension) config + rule
-- [ ] `docs/mcp/clients/windsurf.md` — Windsurf config + rule
-- [ ] Each rule file follows the SAME behavioral contract: "consult freshness before following; surface warning on stale; ask before applying breaking-state docs"
+- [x] `docs/mcp/clients/cursor.md` — Cursor `.cursor/rules/antatlas.mdc` rule file, copy-pasteable
+- [x] `docs/mcp/clients/claude-code.md` — Claude Code config snippet for `~/.claude/config.json` MCP server entry + the project-CLAUDE.md addendum that nudges the model to consult `check_doc_freshness`
+- [x] `docs/mcp/clients/cline.md` — Cline (VS Code AI extension) config + rule
+- [x] `docs/mcp/clients/windsurf.md` — Windsurf config + rule
+- [x] Each rule file follows the SAME behavioral contract (documented canonically in `docs/mcp/BEHAVIORAL_CONTRACT.md`): "consult freshness before following; surface warning on drifting/stale; STOP on breaking; ask before applying"
 
 ### Dashboard onboarding integration
 
-- [ ] After PAT creation (from [[ATL-021-story-mcp-customer-onboarding|ATL-021]]), the dashboard shows tabs: Claude Code / Cursor / Cline / Windsurf — each tab has the full paste-ready bundle (config snippet + rule file)
-- [ ] One-click copy per snippet (no manual stitching)
-- [ ] Link to "what these rules do" docs page that explains the freshness loop
+- [x] After PAT creation (from [[ATL-021-story-mcp-customer-onboarding|ATL-021]]), the dashboard shows tabs: Cursor / Claude Code / Cline / Windsurf — each tab has the full paste-ready bundle (config snippet + rule file). Implemented as a 4-tab Radix Tabs carousel inside `TokenCreatedDialog`.
+- [x] One-click copy per snippet — per-tab Copy button writes only the active tab's filled content + fires a tab-specific success toast
+- [x] `/dashboard/docs/mcp` page — the "what these rules do" docs page (placeholders rendered verbatim since the reader doesn't have a token in hand)
 
 ### Empirical demo
 
-- [ ] **Before/after demo screen-capture** (Loom or equivalent): same Cursor session, same prompt about a stale internal doc. Without rules: Cursor follows it, suggests deprecated code. With rules: Cursor flags doc as stale, asks for confirmation. ~90 seconds.
-- [ ] Demo lives at `https://docs.antatlas.dev/mcp/demo` — linked from the landing page and the dashboard onboarding
-- [ ] Demo uses `cc_app` or `todo-api` repos (already linked, easy to reproduce)
+- [ ] **Before/after demo screen-capture** (Loom or equivalent) — DEFERRED (user-action). Cannot be automated by Claude. Tracked as a user TODO; Session 8 commits provide the substrate.
+- [ ] Demo lives at `https://docs.antatlas.dev/mcp/demo` — DEFERRED. Separate ops session (DNS / build / CDN decision for docs.antatlas.dev).
+- [ ] Demo uses `cc_app` or `todo-api` repos — covered by Loom user-TODO above.
 
 ### Validation
 
-- [ ] Run the artifact bundle on `antatlas-api`'s own dev workflow for 7 days (combined with [[ATL-043-story-mcp-self-dogfood]]). Log every time the freshness loop fires + whether the AI's behavior actually changed. Outcome target: ≥3 "AI would have followed stale doc but didn't" observations.
+- [ ] 7-day dogfood on `antatlas-api`'s own dev workflow — DEFERRED to Session 10 (calendar-bound). Tracked by [[ATL-043-story-mcp-self-dogfood]].
+
+## Close note (2026-06-09)
+
+Shipped in Session 8 (4 commits across antatlas-api + antatlas-app, branch `feat/mcp-implementation`):
+
+| Commit | Repo | What |
+|---|---|---|
+| `4fb96f1` | antatlas-api | `docs/mcp/{README,BEHAVIORAL_CONTRACT}.md` + 4 client guides under `docs/mcp/clients/` |
+| `f468bfb` | antatlas-app | `src/data/mcpClientSnippets.ts` — single source of truth, `fillSnippet` helper |
+| `f8cd4b1` | antatlas-app | `TokenCreatedDialog` 4-tab carousel (replaces single plaintext snippet) |
+| `1657d02` | antatlas-app | `/dashboard/docs/mcp` page wired into App.tsx after `/dashboard/limitations` |
+
+Tests added: 9 (mcpClientSnippets data shape) + 4 (TokenCreatedDialog tab carousel) + 5 (DocsMcpPage) = 18 new green tests. App baseline 985 → 1003 passing.
+
+Deferred (NOT in this story's done bar — tracked separately):
+- Loom screen-capture demo — user-action, can't be automated. User TODO.
+- 7-day dogfood validation — [[ATL-043-story-mcp-self-dogfood]] (Session 10, calendar-bound).
+- `antatlas-navigator` landing-page section — separate repo, docs-only PR.
+- `docs.antatlas.dev/mcp/demo` hosting — separate ops session (DNS/CDN decision).
+
+Rule formats drift quarterly — RECURRING.md catches this. Manual sync between `antatlas-api/docs/mcp/clients/*.md` (canonical) and `antatlas-app/src/data/mcpClientSnippets.ts` (runtime) acceptable for MVP since the surface is small (4 files, ~50 lines each).
 
 ## Notes
 

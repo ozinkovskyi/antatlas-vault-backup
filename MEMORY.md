@@ -88,6 +88,7 @@ If a memory genuinely spans two domains, put it where its **primary action** liv
 
 - [Restart BOTH on commit](process/feedback_restart_both_on_commit.md) — after any HEAD-moving antatlas-api commit, restart api AND worker; otherwise dashboard shows "Updates may be delayed" pill
 - [Orphan process hygiene](process/feedback_orphan_process_hygiene.md) — always use `pnpm dev:restart`, not `kill $(cat .pids/*.pid)`. Orphan workers from old sessions silently consume half the BullMQ jobs and mask fixes
+- [Radix Tabs activates on mouseDown not click](process/feedback_radix_tabs_mousedown.md) — `fireEvent.mouseDown(...)` for tab-switching in tests; `fireEvent.click(...)` is a no-op for Radix Tabs state. Source-only finding from ATL-066 Session 8
 
 ## Ops
 

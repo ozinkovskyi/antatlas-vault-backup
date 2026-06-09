@@ -202,7 +202,7 @@ Every query carries `orgId`. Same invariants as REST API per [[feedback_multi_te
 
 ## Rate limits + quotas
 
-- **Per-org per-tool**: default 1000 req/hour, configurable per tier (Team / Business / Enterprise from [[project_pilot_pricing_2026_05]])
+- **Per-org per-tool**: default 1000 req/hour, configurable per tier (Team / Business / Enterprise from [[project_pilot_pricing_2026_05]]) — _Projected — run [[ATL-069-story-mcp-load-test-harness|ATL-069]] (`pnpm load-test`) to verify enforcement. Last measured: —_
 - **Per-token**: same as per-org, plus token-level kill switch
 - **Per-tool cost weight**: `search_docs` and `get_doc` are cheap (DB hits); future LLM-touching tools (none in MVP) would carry higher cost weight
 - **Backpressure**: 429 with `Retry-After` header. MCP clients are expected to honor this.
@@ -225,7 +225,7 @@ Redis cache on the result of `search_docs` keyed by `mcp:org:<orgId>:search:<que
 - One customer's bulk query evicting another's hot cache (per-org eviction policy possible if Redis configured for it)
 - Operational debugging (`KEYS mcp:org:<orgId>:*` shows just that customer's cache footprint)
 
-AI agents repeat queries during a coding session — cache hit ratio drives both cost (DB load) and latency (sub-100ms feels native, sub-1s feels acceptable). Expected hit rate: 60-80% for active coding sessions.
+AI agents repeat queries during a coding session — cache hit ratio drives both cost (DB load) and latency (sub-100ms feels native, sub-1s feels acceptable). Expected hit rate: 60-80% for active coding sessions. _Projected — run [[ATL-069-story-mcp-load-test-harness|ATL-069]] (`pnpm load-test`, cache-hit script) to verify against Zipf-distributed traffic. Last measured: —_
 
 ## Hostile prompt handling
 
@@ -253,7 +253,9 @@ Inputs to MCP tools come from AI agents that are themselves processing untrusted
 | **50 customers, ~20 devs each** | ~50,000 | ~1,000-2,000 | 2-3× pods autoscaled | read replica recommended | same instance, sharded by org-hash if needed | ~$50-100 |
 | **200 customers** | ~200,000 | ~5,000-10,000 | 5-10× pods autoscaled | multi-replica + per-org connection pool slice | dedicated cluster | ~$300-500 |
 
-**Per-call infrastructure cost: <$0.0001 at any scale.** Anthropic-tokens-saved-per-call value: >$0.01 even at MVP snippet quality. Unit economics positive from call #1.
+_Numbers above are **Projected** — derived from system-design math, not measurement. Run [[ATL-069-story-mcp-load-test-harness|ATL-069]] (`cd packages/mcp && pnpm load-test`) to verify the SSE concurrent-connection ceiling per pod. Last measured: —_
+
+**Per-call infrastructure cost: <$0.0001 at any scale.** Anthropic-tokens-saved-per-call value: >$0.01 even at MVP snippet quality. Unit economics positive from call #1. _Projected — run [[ATL-067-story-mcp-token-savings-measurement|ATL-067]] (`pnpm --filter @antatlas/api savings-report`) to verify against real 7-day dogfood data. Last measured: —_
 
 ## What deliberately scales sublinearly with customer count
 
@@ -268,7 +270,7 @@ What scales linearly: storage (per-doc embeddings), DB query load, SSE connectio
 MCP over HTTP/SSE means **long-lived connections**. At 200 customers with 1,000 active devs, you have 1,000+ open connections per pod, not 1,000 requests/sec. This changes the failure mode:
 
 - Tune `keepalive` aggressively (idle close after 5 min — clients reconnect transparently)
-- Set per-pod max-connection limit (e.g., 500) — exceeding triggers autoscale, not 503
+- Set per-pod max-connection limit (e.g., 500) — exceeding triggers autoscale, not 503. _Projected — run [[ATL-069-story-mcp-load-test-harness|ATL-069]] (`pnpm load-test`, sse-connections script) to verify Fastify-level capacity. Last measured: —_
 - Plan for periodic reconnects (rolling deploys, pod restarts) — clients must handle reconnect gracefully (MCP SDK does this; verify)
 - Per-org connection limit (e.g., 100 — prevents one customer from monopolizing a pod)
 
