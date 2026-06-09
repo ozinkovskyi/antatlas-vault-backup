@@ -1,15 +1,27 @@
 ---
 id: ATL-021
 type: story
-status: todo
+status: in-progress
 priority: p1
 area: product
 parent: ATL-001
 created: 2026-06-07
-updated: 2026-06-07
+updated: 2026-06-09
 target: 2026-06-21
 estimate: M
 ---
+
+> **2026-06-09 Session 6 close note — API HALF SHIPPED, UI HALF DEFERRED TO SESSION 7.** Shipped on `feat/mcp-implementation` in 2 commits:
+> - `0fc67fc` — Owner-role gate on POST/GET/DELETE `/api/v1/tokens` (security gap closure; mirrors `settings.ts:183` pattern). Non-Owner Members get 403 INSUFFICIENT_ROLE. +3 tests pin the gate for each verb.
+> - `ca04258` — `GET /api/v1/usage/mcp` MCP usage stats endpoint. Aggregates `mcp_usage_events` via Prisma groupBy by toolName for the current UTC calendar month. Returns `{ periodStart, queryCount, totalInputTokens, totalOutputTokens, byTool: [...], savedTokensEstimate, savedUsdMicrosEstimate }`. AVG_FULL_DOC_TOKENS = 5000 (conservative); Sonnet rate $3/1M. NOT Owner-gated — mirrors `routes/usage.ts` so all members see usage. +5 hermetic tests.
+>
+> Deferred to Session 7:
+> - Dashboard `/settings/tokens` page (list/create/revoke UI + one-time secret modal)
+> - 4-tab config snippets (Claude Code · Cursor · Windsurf · Continue) on the post-create modal
+> - Docs page `/docs/mcp`
+> - Landing-page section (`antatlas-navigator`)
+> - Dashboard MCP usage widget rendering against the new endpoint
+> - Rotate button + status badges (paired with ATL-070's UI half)
 
 # ATL-021 — MCP Customer Onboarding (dashboard PAT UI + config snippets + docs page)
 

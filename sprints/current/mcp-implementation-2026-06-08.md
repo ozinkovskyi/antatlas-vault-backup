@@ -92,10 +92,11 @@ This sprint will span **5–7 focused sessions** (not one). Per-session targets:
 | 3 (2026-06-08 ✅) | ATL-018 PAT auth (schema + helpers + API routes + MCP middleware) + ATL-064 response envelope + ATL-065 list_capabilities + Guard 5 lint rule | shipped — commits `7525d9e` + `c08ab43` + `f8b5975` + `b022162` + `a652a44` |
 | 4 (2026-06-08 ✅) | ATL-019 — 3 core MCP tools (search_docs.v1 + get_doc.v1 + check_doc_freshness.v1) + McpUsageEvent telemetry + title FTS index + 4-tool catalog. Adapted DoD to schema reality (no body column → FTS on title; body=null in get_doc until MCP→OAuth wiring lands) | shipped — commits `a94ec25` + `d75f621` + `a2ac698` + `f5e954a` + `948b46b` |
 | 5 (2026-06-08 ✅) | ATL-020 — DocCorpusVersion table + bump helper + worker publisher (transitions-only) + MCP subscriber + in-memory monotonic cache + replaced `v0` placeholder at all 7 callsites | shipped — commits `a63af34` + `a0676c0` + `baf5f5c` |
-| 6 | Phase 4a: ATL-021 (dashboard) + ATL-070 (rotation) | next |
-| 7 | Phase 4b: ATL-066 (rule artifacts) | queued |
-| 8 | Phase 5a: ATL-069 (load tests) | queued |
-| 9 | Phase 5b: ATL-067 measurement + ATL-043 dogfood | calendar-bound (7-day dogfood window) |
+| 6 (2026-06-09 ✅ — API halves only) | ATL-021 (Owner-gate on token routes + `GET /api/v1/usage/mcp`) + ATL-070 (manual rotate endpoint + 7-day grace reaper + `mcp.pat.rotated` audit). UI halves of both stories + ATL-070's auto-rotation pipeline deferred. | shipped — commits `0fc67fc` + `1fef5b6` + `f3810ff` + `ca04258` |
+| 7 | Phase 4b: ATL-021 UI (dashboard `/settings/tokens` + 4-tab snippets + docs page + landing section + usage widget render) + ATL-070 UI (Rotate button + status badges) | next |
+| 8 | Phase 4c: ATL-066 (rule artifacts) | queued |
+| 9 | Phase 5a: ATL-069 (load tests) | queued |
+| 10 | Phase 5b: ATL-067 measurement + ATL-043 dogfood | calendar-bound (7-day dogfood window) |
 
 ## Exit gate
 

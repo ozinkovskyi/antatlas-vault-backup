@@ -1,15 +1,31 @@
 ---
 id: ATL-070
 type: story
-status: todo
+status: in-progress
 priority: p2
 area: product
 parent: ATL-001
 created: 2026-06-08
-updated: 2026-06-08
+updated: 2026-06-09
 target: 2026-06-28
 estimate: S
 ---
+
+> **2026-06-09 Session 6 close note — MANUAL ROTATION SHIPPED, UI HALF + AUTO-ROTATION HALF DEFERRED.** Shipped on `feat/mcp-implementation` in 2 commits:
+> - `1fef5b6` — Migration `20260609000000_pat_rotation_fields` (rotated_at + rotated_from_token_id self-FK + partial index on rotated-but-not-revoked rows) · `POST /api/v1/tokens/:id/rotate` route (Owner-gated, transactional new-insert + old-update, preserves name/scope/repoAllowlist/expiresAt, SHOW-ONCE token response with `rotatedFromTokenId` + `graceUntil` ISO-8601, `mcp.pat.rotated` audit event with `{oldTokenPrefix, newTokenPrefix, newTokenId, graceUntil}` metadata). 404 `PAT_NOT_FOUND_OR_ALREADY_ROTATED` covers cross-org / revoked / already-rotated cases with the same error code (no existence-disclosure leak). +7 tests.
+> - `f3810ff` — Worker `reapRetentionJob` extension that revokes PATs past their 7-day grace via `prisma.personalAccessToken.updateMany({ where: { rotatedAt: { lte: now - 7d }, revokedAt: null }, data: { revokedAt: NOW() } })`. Inherits the existing nightly 03:00 UTC cadence + Slack ops summary integration. New `reapRotatedPats` helper exported for future surfaces. Constant `PAT_ROTATION_GRACE_DAYS = 7` mirrors the `ROTATION_GRACE_DAYS` literal in `routes/tokens.ts` so audit + reaper agree. Skipped in dry-run. Wrapped in try/catch so PAT sweep failure does NOT abort the TTL sweep. Return shape gains `patsRevokedAfterGrace: number`. +4 tests.
+>
+> Deferred to Session 7:
+> - Dashboard "Rotate" button + confirmation modal + one-time-display of new token + 4-tab snippets reuse from ATL-021 UI
+> - "Rotated, expires in Xd" status badge with countdown
+> - PAT list shows `lastUsedAt` formatted as relative time
+>
+> Deferred until customer-pull signal (per the story's own notes — "first 5 pilots can revoke + recreate"):
+> - `autoRotateDays` field on PersonalAccessToken
+> - Daily cron that rotates PAT 7 days before `createdAt + autoRotateDays`
+> - Email/in-app notification pipeline (one-time-display security model for the auto-generated new token)
+>
+> ATL-018's `lastUsedAt` patAuth touch was verified already shipped (Session 3 ATL-018c); GET `/api/v1/tokens` already returns it (Session 3 ATL-018b). No additional API work needed there.
 
 # ATL-070 — PAT rotation UX (rotate-without-revoke + 7-day grace + last-used surface)
 
