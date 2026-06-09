@@ -1,15 +1,26 @@
 ---
 id: ATL-019
 type: story
-status: todo
+status: done
 priority: p1
 area: eng
 parent: ATL-001
 created: 2026-06-07
-updated: 2026-06-07
+updated: 2026-06-08
+completed: 2026-06-08
 target: 2026-06-19
 estimate: L
 ---
+
+> **2026-06-08 close note** — Shipped on `feat/mcp-implementation` in 5 commits (`a94ec25` + `d75f621` + `a2ac698` + `f5e954a` + `948b46b`).
+>
+> **Scope adapted from the original DoD** (architectural-truth correction surfaced during planning):
+> - The schema deliberately holds no doc body column (P2.1 ephemeral-fetch design). DoD's "GIN(to_tsvector('english', body))" was rewritten as **GIN(to_tsvector('english', title))** on `doc_sources`. Search ranks by `ts_rank_cd × per-state freshness weight`; snippet = `"<title> · <spaceName>"`. Semantic body search is a Phase 2 story.
+> - `get_doc.v1` returns metadata + freshness; **body=null TODAY** — MCP doesn't yet have the org's OAuth context wired for ephemeral Confluence body fetch. Schema allows `body: nullable` so this is forward-compatible; the eventual MCP→OAuth-refresh wiring is a separate ATL.
+> - ATL-020 cache invalidation (corpus version bump via Redis pub/sub) deferred to Session 5. Tools ship with `corpusVersion="v0"` placeholder; 5-min TTL is the safety net per ATL-020's own DoD.
+> - MCP-SDK SSEServerTransport / JSON-RPC envelope adapter NOT shipped this session. Tools are plain HTTP POST routes under `/mcp/tools/<name>.v1`. The wire shape is forward-compatible: the SDK adapter wraps these handlers later without changing the contracts.
+>
+> 40 new tests across the session, all green. Full mcp suite 108/108. Migration NOT auto-applied — user runs `npx prisma migrate deploy`.
 
 # ATL-019 — MCP Core Tools: `search_docs`, `get_doc`, `check_doc_freshness`
 

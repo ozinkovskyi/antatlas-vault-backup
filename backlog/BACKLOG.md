@@ -65,8 +65,6 @@ MCP stack — ambitious for 13 remaining days. Likely candidate for slip into [[
 
 | ID | Title | Priority |
 |---|---|---|
-| [[ATL-019-story-mcp-core-tools\|ATL-019]] | MCP core tools | p1 |
-| [[ATL-020-story-mcp-cache-invalidation\|ATL-020]] | MCP cache invalidation | p2 |
 | [[ATL-021-story-mcp-customer-onboarding\|ATL-021]] | MCP customer onboarding | p1 |
 | [[ATL-066-story-mcp-customer-rule-artifacts\|ATL-066]] | Customer AI client rule artifacts (Cursor / Claude Code / Cline / Windsurf) | p1 |
 | [[ATL-067-story-mcp-token-savings-measurement\|ATL-067]] | Empirical token-savings measurement (pilot pitch anchor) | p1 |

@@ -1,15 +1,26 @@
 ---
 id: ATL-020
 type: story
-status: todo
+status: done
 priority: p2
 area: eng
 parent: ATL-001
 created: 2026-06-07
-updated: 2026-06-07
+updated: 2026-06-08
+completed: 2026-06-08
 target: 2026-06-20
 estimate: S
 ---
+
+> **2026-06-08 close note** — Shipped on `feat/mcp-implementation` in 3 commits (`a63af34` + `a0676c0` + `baf5f5c`).
+>
+> **Commit 1** — DocCorpusVersion table (monotonic per-org Int4 version + bumped_at + RLS Phase 1a) + `bumpCorpusVersion` helper (atomic INSERT...ON CONFLICT DO UPDATE RETURNING) + `getCorpusVersion` reader.
+>
+> **Commit 2** — Worker publisher: `publishCorpusBump` (best-effort to `mcp:corpus-version` channel) + `persistDocFreshnessFromDecision.onTransitionCommitted` hook fires the bump+publish from `computeFreshness.ts` AFTER the transaction commits. **Semantic choice**: bump ONLY on actual state transition (mirrors the transition-row write at persistDocFreshness.ts:149), NOT on every upsert — bumping every refresh tick would invalidate the entire org's MCP cache every ~5min even when no content changed. Doc-update proposal apply path (`writeProposalDraftToConfluence:300`) is transitively covered since it already enqueues a `computeFreshness` recompute after `status: "applied"` — added a one-line comment documenting the transitive coverage so future readers don't add a redundant publish call.
+>
+> **Commit 3** — MCP subscriber + in-memory `Map<orgId, number>` (monotonic — out-of-order pub/sub deliveries can't regress) + dedicated ioredis subscriber client (ioredis can't issue normal commands while in subscriber mode). Replaced `CORPUS_VERSION_PLACEHOLDER = "v0"` with `await getCachedCorpusVersion(prisma, orgId)` at all 7 callsites across `routes/tools.ts` + `routes/capabilities.ts`. Subscriber boot wired in `index.ts` (NOT `buildServer`) so `buildServer()` tests stay hermetic.
+>
+> Tests: 30 new (3 unit + integration self-skip + 7 shared callback hook tests + 4 publisher + 5 worker-side bump+publish wiring + 7 cache + 6 subscriber + 1 route corpusVersion-in-key pin). Full worker 876/876 · mcp 122/122. Migration NOT auto-applied — user runs `npx prisma migrate deploy`.
 
 # ATL-020 — MCP Cache Invalidation (Redis pub/sub on corpus-version bump)
 

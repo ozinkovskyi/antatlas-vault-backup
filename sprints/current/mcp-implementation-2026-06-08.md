@@ -90,11 +90,12 @@ This sprint will span **5–7 focused sessions** (not one). Per-session targets:
 | 1 (2026-06-08 ✅) | ATL-017 scaffold + ATL-068 read-replica routing | shipped — commits `3c0707c` + `fc53ae4` |
 | 2 (2026-06-08 ✅) | ATL-022 Phase 1a — RLS + permissive policies + withOrgContext helper + Fastify decorator. Phase 1b (RESTRICTIVE + ~50-file adoption) spawned to [[ATL-071-story-rls-phase-1b-restrictive\|ATL-071]] | shipped — commits `c5482a4` + `9ddba1a` |
 | 3 (2026-06-08 ✅) | ATL-018 PAT auth (schema + helpers + API routes + MCP middleware) + ATL-064 response envelope + ATL-065 list_capabilities + Guard 5 lint rule | shipped — commits `7525d9e` + `c08ab43` + `f8b5975` + `b022162` + `a652a44` |
-| 4 | Phase 3: ATL-019 (3 tools) + ATL-020 (cache) | next |
-| 5 | Phase 4a: ATL-021 (dashboard) + ATL-070 (rotation) | queued |
-| 6 | Phase 4b: ATL-066 (rule artifacts) | queued |
-| 7 | Phase 5a: ATL-069 (load tests) | queued |
-| 8 | Phase 5b: ATL-067 measurement + ATL-043 dogfood | calendar-bound (7-day dogfood window) |
+| 4 (2026-06-08 ✅) | ATL-019 — 3 core MCP tools (search_docs.v1 + get_doc.v1 + check_doc_freshness.v1) + McpUsageEvent telemetry + title FTS index + 4-tool catalog. Adapted DoD to schema reality (no body column → FTS on title; body=null in get_doc until MCP→OAuth wiring lands) | shipped — commits `a94ec25` + `d75f621` + `a2ac698` + `f5e954a` + `948b46b` |
+| 5 (2026-06-08 ✅) | ATL-020 — DocCorpusVersion table + bump helper + worker publisher (transitions-only) + MCP subscriber + in-memory monotonic cache + replaced `v0` placeholder at all 7 callsites | shipped — commits `a63af34` + `a0676c0` + `baf5f5c` |
+| 6 | Phase 4a: ATL-021 (dashboard) + ATL-070 (rotation) | next |
+| 7 | Phase 4b: ATL-066 (rule artifacts) | queued |
+| 8 | Phase 5a: ATL-069 (load tests) | queued |
+| 9 | Phase 5b: ATL-067 measurement + ATL-043 dogfood | calendar-bound (7-day dogfood window) |
 
 ## Exit gate
 
