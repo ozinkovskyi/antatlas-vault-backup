@@ -65,12 +65,10 @@ MCP stack — ambitious for 13 remaining days. Likely candidate for slip into [[
 
 | ID | Title | Priority |
 |---|---|---|
-| [[ATL-021-story-mcp-customer-onboarding\|ATL-021]] | MCP customer onboarding (API half ✅ 2026-06-09; UI half Session 7) | p1 |
-| [[ATL-066-story-mcp-customer-rule-artifacts\|ATL-066]] | Customer AI client rule artifacts (Cursor / Claude Code / Cline / Windsurf) | p1 |
+| [[ATL-066-story-mcp-customer-rule-artifacts\|ATL-066]] | Customer AI client rule artifacts (Cursor / Claude Code / Cline / Windsurf) — also covers the 4-tab snippets polish + docs page + landing-page section deferred from ATL-021 | p1 |
 | [[ATL-067-story-mcp-token-savings-measurement\|ATL-067]] | Empirical token-savings measurement (pilot pitch anchor) | p1 |
 | [[ATL-068-story-mcp-pg-read-replica-prep\|ATL-068]] | PG read-replica routing prep for `packages/mcp` | p2 |
 | [[ATL-069-story-mcp-load-test-harness\|ATL-069]] | MCP load test harness (SSE + cache + rate limit verification) | p2 |
-| [[ATL-070-story-mcp-pat-rotation-ux\|ATL-070]] | PAT rotation UX (rotate-without-revoke + 7-day grace) — manual rotate API ✅ 2026-06-09; UI half Session 7; auto-rotation deferred until customer-pull | p2 |
 | [[ATL-011-story-sales-partner-pipeline\|ATL-011]] | Sales partner pipeline | p2 |
 
 ## Next sprint candidates (ATL-002 First Contact)

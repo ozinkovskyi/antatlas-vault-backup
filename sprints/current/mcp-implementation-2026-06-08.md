@@ -93,7 +93,8 @@ This sprint will span **5–7 focused sessions** (not one). Per-session targets:
 | 4 (2026-06-08 ✅) | ATL-019 — 3 core MCP tools (search_docs.v1 + get_doc.v1 + check_doc_freshness.v1) + McpUsageEvent telemetry + title FTS index + 4-tool catalog. Adapted DoD to schema reality (no body column → FTS on title; body=null in get_doc until MCP→OAuth wiring lands) | shipped — commits `a94ec25` + `d75f621` + `a2ac698` + `f5e954a` + `948b46b` |
 | 5 (2026-06-08 ✅) | ATL-020 — DocCorpusVersion table + bump helper + worker publisher (transitions-only) + MCP subscriber + in-memory monotonic cache + replaced `v0` placeholder at all 7 callsites | shipped — commits `a63af34` + `a0676c0` + `baf5f5c` |
 | 6 (2026-06-09 ✅ — API halves only) | ATL-021 (Owner-gate on token routes + `GET /api/v1/usage/mcp`) + ATL-070 (manual rotate endpoint + 7-day grace reaper + `mcp.pat.rotated` audit). UI halves of both stories + ATL-070's auto-rotation pipeline deferred. | shipped — commits `0fc67fc` + `1fef5b6` + `f3810ff` + `ca04258` |
-| 7 | Phase 4b: ATL-021 UI (dashboard `/settings/tokens` + 4-tab snippets + docs page + landing section + usage widget render) + ATL-070 UI (Rotate button + status badges) | next |
+| 7 (2026-06-09 ✅) | Phase 4b: ATL-021 UI half (TokensPanel + TokenCreatedDialog + McpUsagePanel) + ATL-070 UI half (Rotate button + status badges + grace-window callout). 4-tab snippets carousel + docs page + landing-page section + dashboard home widget placement deferred to Session 8. | shipped — antatlas-app `295b3e1` + `5a049d1` + `7778d1c` + `701ef8d` + `827e617` · antatlas-api hop `0f426b6` |
+| 8 | Phase 4c: ATL-066 (rule artifacts) — includes the 4-tab snippets polish from ATL-021 + landing-page section + docs page | next |
 | 8 | Phase 4c: ATL-066 (rule artifacts) | queued |
 | 9 | Phase 5a: ATL-069 (load tests) | queued |
 | 10 | Phase 5b: ATL-067 measurement + ATL-043 dogfood | calendar-bound (7-day dogfood window) |

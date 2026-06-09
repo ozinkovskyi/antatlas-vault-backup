@@ -1,15 +1,31 @@
 ---
 id: ATL-070
 type: story
-status: in-progress
+status: done
 priority: p2
 area: product
 parent: ATL-001
 created: 2026-06-08
 updated: 2026-06-09
+completed: 2026-06-09
 target: 2026-06-28
 estimate: S
 ---
+
+> **2026-06-09 Session 7 close note — MANUAL ROTATION END-TO-END SHIPPED.** Session 6 shipped the API (rotate endpoint + 7-day grace reaper + `mcp.pat.rotated` audit); Session 7 shipped the dashboard UI on antatlas-app `feat/mcp-implementation`:
+>
+> - Rotate button per PAT row → inline confirm "Rotate? Old keeps working for 7 days. Yes / Cancel"
+> - On confirm: `useRotatePat()` → POST → on success TokenCreatedDialog opens in `mode="rotated"` with the new token + `graceUntil` (drives the "Old token keeps working until <formatRelative(graceUntil)>" callout)
+> - Rotated rows display "Rotated, expires in Xd" status badge with daily countdown (computed from `rotatedAt + 7d - now`)
+> - Rotated rows hide BOTH Rotate + Revoke buttons — only remaining action is automatic revocation by the reaper at +7d
+> - `lastUsedAt` rendered as relative time via shared `lib/timeFormat.ts`
+>
+> Deferred until customer-pull signal (per the story's own notes — "first 5 pilots can revoke + recreate"):
+> - `autoRotateDays` field on PersonalAccessToken
+> - Daily cron that rotates PAT 7 days before `createdAt + autoRotateDays`
+> - Email/in-app notification pipeline
+>
+> Tests across both sessions: 11 api (Session 6) + 4 worker reaper (Session 6) + 17 TokensPanel (Session 7, covers all rotate paths) + 8 TokenCreatedDialog (Session 7, covers grace-window callout).
 
 > **2026-06-09 Session 6 close note — MANUAL ROTATION SHIPPED, UI HALF + AUTO-ROTATION HALF DEFERRED.** Shipped on `feat/mcp-implementation` in 2 commits:
 > - `1fef5b6` — Migration `20260609000000_pat_rotation_fields` (rotated_at + rotated_from_token_id self-FK + partial index on rotated-but-not-revoked rows) · `POST /api/v1/tokens/:id/rotate` route (Owner-gated, transactional new-insert + old-update, preserves name/scope/repoAllowlist/expiresAt, SHOW-ONCE token response with `rotatedFromTokenId` + `graceUntil` ISO-8601, `mcp.pat.rotated` audit event with `{oldTokenPrefix, newTokenPrefix, newTokenId, graceUntil}` metadata). 404 `PAT_NOT_FOUND_OR_ALREADY_ROTATED` covers cross-org / revoked / already-rotated cases with the same error code (no existence-disclosure leak). +7 tests.

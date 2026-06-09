@@ -1,15 +1,28 @@
 ---
 id: ATL-021
 type: story
-status: in-progress
+status: done
 priority: p1
 area: product
 parent: ATL-001
 created: 2026-06-07
 updated: 2026-06-09
+completed: 2026-06-09
 target: 2026-06-21
 estimate: M
 ---
+
+> **2026-06-09 Session 7 close note — UI HALF SHIPPED; story closes end-to-end.** antatlas-app branch `feat/mcp-implementation` ships 5 commits (`295b3e1` + `5a049d1` + `7778d1c` + `701ef8d` + `827e617`) plus 1 antatlas-api hop (`0f426b6` exposing `rotatedAt` + `rotatedFromTokenId` on GET).
+>
+> UI deliverables: TokensPanel in `/settings` (Owner-gated, list + inline create form + status badges Active / Rotated, expires in Xd / Expired + Revoke + Rotate inline confirm-state actions, rotated rows hide both buttons since reaper auto-revokes) · TokenCreatedDialog (Radix Dialog show-once token + mcpUrl + plaintext shell snippet + grace-window callout in rotate mode) · McpUsagePanel ("MCP usage this month" widget — queryCount + savedUsd estimate + by-tool bar chart) · `useCopyToClipboard` hook · shared `lib/timeFormat.ts` extracted from UsagePanel.
+>
+> Deferred to Session 8 alongside ATL-066:
+> - 4-tab snippets carousel (Claude Code / Cursor / Windsurf / Continue) — MVP ships ONE plaintext shell snippet
+> - Docs page `/docs/mcp`
+> - Landing-page section in `antatlas-navigator`
+> - Dashboard home widget placement (McpUsagePanel ships as settings-page card; home layout is a separate decision)
+>
+> Tests: 46 new (11 timeFormat + 4 usePats + 2 useMcpUsage + 8 TokenCreatedDialog + 17 TokensPanel + 6 McpUsagePanel) + 1 api regression pin. app 985/987 (baseline 939 + 46; 2 pre-existing AppSidebar failures unchanged); api 692/692. Also added TokensPanel + McpUsagePanel stubs in 5 SettingsPage tests following the existing panel-stub convention.
 
 > **2026-06-09 Session 6 close note — API HALF SHIPPED, UI HALF DEFERRED TO SESSION 7.** Shipped on `feat/mcp-implementation` in 2 commits:
 > - `0fc67fc` — Owner-role gate on POST/GET/DELETE `/api/v1/tokens` (security gap closure; mirrors `settings.ts:183` pattern). Non-Owner Members get 403 INSUFFICIENT_ROLE. +3 tests pin the gate for each verb.
