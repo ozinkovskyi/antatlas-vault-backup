@@ -30,7 +30,7 @@ Synced with [[project_roadmap_to_paid_2026_06|roadmap]] (5 phases, 22 weeks, tar
 - **Cascade close + move**: when a task is `done` → mv to `<story-dir>/done/`. When all tasks under a story are done → close + mv story to `<epic-dir>/done/`. When all stories under an epic are done → mv epic to top-level `archive/`. `standup_data.sh` + `backlog_audit.sh` surface cascade candidates automatically and exclude both `archive/` AND `done/` from scans.
 - **Wikilinks** resolve by basename across the tree — `[[ATL-014-story-api-observability]]` finds the file regardless of how deep it's nested. Short form `[[ATL-014]]` also works as long as the prefix is unique.
 - **Sprints**: one file per phase under `sprints/current/`, rotated to `sprints/past/` on exit. One sprint = one roadmap phase. Current: [[pre-flight-2026-06-01_2026-06-21]].
-- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-073**.
+- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-075**.
 - **Priority**: `p0` (drop everything) · `p1` (this week) · `p2` (this month) · `p3` (eventually).
 - **Area**: `eng` · `product` · `gtm` · `legal` · `ops` · `fundraising`.
 - **WIP limit**: ≤3 stories `in-progress` at once (epics don't count). If at limit, finish or pause one first.
@@ -44,12 +44,14 @@ Upcoming: [[ATL-002-epic-first-contact|ATL-002 First Contact]] (Jun 22 - Jul 12)
 
 ## In Progress
 
-_(WIP limit: 3 stories+tasks, epics excluded)_
+_(WIP limit: 3 stories+tasks, epics excluded — currently at limit)_
 
 | ID | Title | Area | Priority | Status |
 |---|---|---|---|---|
-| [[ATL-006-story-phase-c-ein-bank-stripe\|ATL-006]] | Phase C — EIN + Mercury + Stripe (story) | legal | p1 | in-progress (EIN ETA Jul 1-10, Atlas-managed) |
-| [[ATL-050-task-ein-receive-from-atlas\|ATL-050]] | └─ Receive EIN from IRS via Stripe Atlas | legal | p1 | in-progress (waiting) |
+| [[ATL-073-story-wedge-reframing-ai-bill\|ATL-073]] | **🔥 Wedge re-framing: AI-bill-economics (must ship before Jun 22)** | gtm | **p0** | in-progress (created 2026-06-18, target Jun 21) |
+| [[ATL-010-story-icp-prospect-list\|ATL-010]] | ICP list 50 **RETARGETED** → Head of AI Engineering / Staff (AI tooling) + AI-spend columns | gtm | **p0** | in-progress (created 2026-06-07, retargeted 2026-06-18, target Jun 20) |
+| [[ATL-006-story-phase-c-ein-bank-stripe\|ATL-006]] | Phase C — EIN + Mercury + Stripe (story) | legal | p1 | in-progress (EIN ETA Jul 1-10, Atlas-managed — passive wait) |
+| [[ATL-050-task-ein-receive-from-atlas\|ATL-050]] | └─ Receive EIN from IRS via Stripe Atlas | legal | p1 | in-progress (waiting — task, doesn't count toward WIP) |
 
 ## Up Next (this week — sprint scope)
 
@@ -57,7 +59,7 @@ Pre-flight focus — see [[pre-flight-2026-06-01_2026-06-21]] for full sprint pl
 
 | ID | Title | Area | Priority |
 |---|---|---|---|
-| [[ATL-010-story-icp-prospect-list\|ATL-010]] | Build ICP-targeted prospect list of 30 | gtm | p1 |
+| [[ATL-074-story-doc-schema-authority\|ATL-074]] | Doc schema authority (ADR + MVP fields spec; implementation defers to Phase 2) | eng/product | p1 |
 
 ## Stretch / at-risk this sprint
 

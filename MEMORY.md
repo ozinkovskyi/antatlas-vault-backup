@@ -44,6 +44,7 @@ If a memory genuinely spans two domains, put it where its **primary action** liv
 - [Roadmap v1 to paid + WebSummit](gtm/project_roadmap_to_paid_2026_06.md) — ⚠️ SUPERSEDED 2026-06-18. Historical reference for risk-mitigation table + sequencing rationale + target-metrics table. Read v2 first.
 - [Social platform strategy 2026-06](gtm/project_social_platform_strategy_2026_06.md) — 3 active channels (LinkedIn company page · X launch-day · HackerNews) + 8 defensive name claims (npm/YouTube/Reddit/Dev.to/Bluesky/PH/IG/TT) + 2 domains (.com/.io). Personal accounts DARK until founder resignation. Post discipline = number + commit + CTA, all three required.
 - [Sales Partner Kit](gtm/ref_sales_partner_kit.md) — pointer to `docs/sales/sales-partner-kit.md`: 17-section EN kit for commission B2B partner (pitch, ICP, templates, objections, 30-day plan)
+- [Competitive landscape 2026-06-19](gtm/project_competitive_landscape_2026_06.md) — 4-layer model (model/prompt/context/observability) showing where each "competitor" sits. NO direct competitors on context-layer AI cost reduction today. Helicone/LiteLLM/Portkey/OpenRouter = adjacent (model layer) — position as COMPLEMENT not competitor. 3 commodification risks (Cursor 30%, Helicone/Portkey 20%, Anthropic/OpenAI 10%). Defensible pitch responses for 6 common buyer objections. Re-read before any pitch with competitor framing question.
 
 ## Legal
 
