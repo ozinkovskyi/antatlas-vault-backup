@@ -9,6 +9,9 @@ metadata:
 
 # AntAtlas — Roadmap to Paid Customers + WebSummit
 
+> **⚠️ SUPERSEDED 2026-06-18 by [[project_roadmap_v2_websummit_sf_2026_06]]**
+> This v1 file is kept as historical reference for: full risk-mitigation table, sequencing rationale, target-metrics table, and "when to rewrite roadmap" trigger conditions. For the ACTIVE roadmap with updated North Star ($4,500 MRR floor), 3-path fork, SF Phase 5, YC F26/W27 reapply slots, resignation-done updates, and AI-bill-economics wedge re-framing — see v2.
+
 **Span:** 2026-06-01 → 2026-11-10 (22 weeks).
 **End anchor:** WebSummit Lisbon mid-November 2026. AntAtlas passed validation; will be raising.
 **End-state target by Nov 10:** ≥5 paid customers, ≥$3K MRR, ≥30 days of paid retention data, ≥5 investor meetings booked at WebSummit. (MRR targets per 2026-06-01-v2 pricing: 5 Team $390 + 2 Business $1,490 = $4,930 stretch; 5 Team only = $1,950 floor.)
