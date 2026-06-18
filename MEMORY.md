@@ -56,6 +56,7 @@ If a memory genuinely spans two domains, put it where its **primary action** liv
 ### Workflow & collaboration — Claude's operating system
 
 - **[Claude orchestration (READ FIRST)](process/feedback_claude_orchestration.md)** — top-level operating rule: session lifecycle, decision framework (act vs surface vs ask), persona routing (which expert lens for which problem), verification rigor tiers, context discipline. All other rules subordinate to this for HOW to behave.
+- **[Lead with the answer — first sentence ALWAYS](process/feedback_lead_with_answer.md)** — 🚨 Every response opens with direct, concise-but-substantive answer in sentence 1. No preamble, no "Понял —", no plan-narration. Set 2026-06-18.
 - [Subagent strategy](process/feedback_subagent_strategy.md) — when to spawn what (Explore / Plan / general-purpose / claude-code-guide), parallelism rules, prompt quality, never delegate understanding
 - [GTM execution](process/feedback_gtm_execution.md) — Claude as GTM partner not just eng: auto-update `people/`, capture voice, log competitors, write GTM ADRs, pipeline state transitions, never silently send customer-visible content
 - [Premature visibility — finding-led not vision-led until Oct 2026](process/feedback_premature_visibility.md) — content must cite real OSS targets + specific numbers + commit attribution. No vision memos / platform-overclaim articles / public release / ProductHunt until ≥3 paid customers. 3-criteria check on every content proposal. Vision memos defer to Oct on pilot data.
@@ -97,6 +98,7 @@ If a memory genuinely spans two domains, put it where its **primary action** liv
 ## Ops
 
 - [OAuth setup TODO](ops/todo_oauth_setup.md) — GitHub App and Confluence OAuth callback URLs need to be configured (mocked in OnboardingPage)
+- [Programs & applications tracker](ops/programs_applications.md) — single source of truth for every external program AntAtlas applies to (VC funds, accelerators, grants, events, credit programs). Status legend + Active/TODO/Closed/Skipped/Credits tables. YC S26 = rejected May 2026. Anthology Fund todo Jul 15. YC F26 Aug · W27 Oct · Slush Aug 14 · WebSummit Aug 15. Update on every state change; weekly Friday scan.
 
 ## Backlog
 
