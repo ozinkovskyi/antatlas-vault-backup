@@ -1,13 +1,24 @@
 ---
 name: feedback-founder-employment-constraint
-description: As of 2026-06-09 founder is still officially employed elsewhere while on sabbatical building AntAtlas. Personal LinkedIn / X = DARK MODE until resignation. Hard resignation deadline 2026-09-07 (ideal 2026-07-13). All GTM plans must respect this constraint; cold email + warm intros + company-page content replace personal-account channels until founder updates this memory with the resignation announcement.
+description: RESOLVED 2026-05 — founder dropped main job in May 2026 (confirmed by founder 2026-06-18). Personal LinkedIn / X UNBLOCKED for AntAtlas content. Constraint is closed; all channel-mix adjustments that depended on DARK MODE now revert. Memory retained for context; do NOT re-apply DARK MODE rules.
 metadata:
   type: feedback
 ---
 
-# Founder employment constraint — sabbatical → resignation transition
+# Founder employment constraint — RESOLVED 2026-05
 
-**State as of 2026-06-09:** Founder is officially employed by another company while on sabbatical. AntAtlas Inc. incorporated via Stripe Atlas (EIN pending, ETA 2026-07-01 to 2026-07-10 per [[legal_execution_plan_2026_06]]). Public founder identity tied to AntAtlas would alert current employer.
+**🟢 STATUS: RESOLVED 2026-05** (confirmed by founder 2026-06-18). Founder dropped main job in May 2026. AntAtlas is now sole employment. Personal LinkedIn / X / personal cold-DM channels are UNBLOCKED for AntAtlas content effective immediately.
+
+**Unlock implications (apply forward):**
+- [[first-contact-2026-06-22_2026-07-12]] sprint mix reverts to original roadmap math: 150 cold email + **40 personal LinkedIn DMs** + 10 warm intros = 200 messages. The +40 "cold-email backfill" defensive line in earlier sprint plans is no longer required.
+- [[project_social_platform_strategy_2026_06]] personal-channel DARK constraint is LIFTED. Personal LinkedIn headline can read "Founder, AntAtlas." Personal X/Bluesky can post AntAtlas content. Byline blog posts as founder name.
+- Investor outreach (Phase 4 weeks 18-19) no longer gated by resignation timing — can pre-warm Investor LinkedIn now.
+- WebSummit Lisbon Nov 9-12 attendance UNBLOCKED (no contractual / reputational risk).
+- "Aug 10 absolute backstop" and "Sep 7 absolute resignation deadline" are REMOVED from the critical path.
+
+**Historical context (pre-resolution, for archival reference only):**
+
+State as of 2026-06-09 (now stale): Founder was on sabbatical at prior employer, AntAtlas Inc. incorporated via Stripe Atlas Jun 5 2026. Memory created 2026-06-09 via `/review-gtm` session when founder surfaced sabbatical/employment status while discussing LinkedIn posting strategy. Original constraint required DARK MODE on personal channels until resignation; ideal target was 2026-07-13, absolute deadline 2026-09-07. Cold-email volume had been bumped 150→190 to compensate for blocked LinkedIn DMs.
 
 **Why:** Affects every GTM channel that exposes founder name. Three real risks:
 
