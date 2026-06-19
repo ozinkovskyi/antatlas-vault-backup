@@ -30,7 +30,7 @@ Synced with [[project_roadmap_to_paid_2026_06|roadmap]] (5 phases, 22 weeks, tar
 - **Cascade close + move**: when a task is `done` → mv to `<story-dir>/done/`. When all tasks under a story are done → close + mv story to `<epic-dir>/done/`. When all stories under an epic are done → mv epic to top-level `archive/`. `standup_data.sh` + `backlog_audit.sh` surface cascade candidates automatically and exclude both `archive/` AND `done/` from scans.
 - **Wikilinks** resolve by basename across the tree — `[[ATL-014-story-api-observability]]` finds the file regardless of how deep it's nested. Short form `[[ATL-014]]` also works as long as the prefix is unique.
 - **Sprints**: one file per phase under `sprints/current/`, rotated to `sprints/past/` on exit. One sprint = one roadmap phase. Current: [[pre-flight-2026-06-01_2026-06-21]].
-- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-075**.
+- **Numbering**: `ATL-NNN`, monotonic, never reused. Next ID: **ATL-079**.
 - **Priority**: `p0` (drop everything) · `p1` (this week) · `p2` (this month) · `p3` (eventually).
 - **Area**: `eng` · `product` · `gtm` · `legal` · `ops` · `fundraising`.
 - **WIP limit**: ≤3 stories `in-progress` at once (epics don't count). If at limit, finish or pause one first.
@@ -76,6 +76,17 @@ MCP stack — ambitious for 13 remaining days. Likely candidate for slip into [[
 | ID | Title | Area | Priority |
 |---|---|---|---|
 | [[ATL-008-story-engine-redesign-b1-b2\|ATL-008]] | Confluence auto-subscribe webhooks + per-org secret | eng | p3 |
+
+## Pilot Run prerequisites (must ship by Jul 12 — ATL-003 epic prep)
+
+Surfaced 2026-06-19 by pilot architecture review (new Day 28 success metric per [[ATL-073-story-wedge-reframing-ai-bill]] = renewal-memo-shaped artifact). Without these, Pilot Run cohort 1 cannot validate the AI-bill-economics wedge.
+
+| ID | Title | Area | Priority | Target |
+|---|---|---|---|---|
+| [[ATL-075-story-ai-spend-baseline-capture\|ATL-075]] | Customer AI-spend baseline capture (Option A manual + Option C MCP telemetry) | eng/product | p0 | Jul 12 |
+| [[ATL-076-story-before-after-ai-spend-dashboard\|ATL-076]] | Before/after AI-spend dashboard (the renewal-memo artifact) | eng/product | p0 | Jul 12 |
+| [[ATL-077-story-drift-caught-correlation\|ATL-077]] | "Drift caught before agent hit" correlation + event surfacing | eng/product | p1 | Jul 19 |
+| [[ATL-078-story-pilot-operational-playbook\|ATL-078]] | Pilot operational playbook + daily check-in templates (founder ops discipline) | gtm/ops | p0 | Jul 11 |
 
 ## Future epics (ATL-003+)
 
