@@ -106,6 +106,7 @@ If a memory genuinely spans two domains, put it where its **primary action** liv
 ## Ops
 
 - [OAuth setup TODO](ops/todo_oauth_setup.md) — GitHub App and Confluence OAuth callback URLs need to be configured (mocked in OnboardingPage)
+- [GTM Learning & Discovery tracker](ops/gtm_learning_discovery_tracker.md) — prioritized Apollo Academy learning path (3 phases) + discovery-call funnel progress (200→5 signed). Update as courses complete and reach-outs go live. Tied to First Contact sprint + ATL-010.
 - [Programs & applications tracker](ops/programs_applications.md) — single source of truth for every external program AntAtlas applies to (VC funds, accelerators, grants, events, credit programs). Status legend + Active/TODO/Closed/Skipped/Credits tables. YC S26 = rejected May 2026. Anthology Fund todo Jul 15. YC F26 Aug · W27 Oct · Slush Aug 14 · WebSummit Aug 15. Update on every state change; weekly Friday scan.
 
 ## Backlog
