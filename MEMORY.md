@@ -128,4 +128,6 @@ One sprint = one [[gtm/project_roadmap_to_paid_2026_06|roadmap]] phase. Active s
 
 ## People
 
-_Empty — populated as pilot/sales/raise conversations begin (per [roadmap](gtm/project_roadmap_to_paid_2026_06.md) First Contact phase, Jun 22+)._
+One file per human in the funnel (design partners, prospects, advisors, investors, co-founder candidates). Convention: `people/person_<firstname>_<lastname>.md`.
+
+- [Marion Zoé Puertas](people/person_marion_puertas.md) — YC co-founder-matching candidate, non-technical GTM/marketing, Lisbon. Vetted 2026-06-23: real senior marketing operator + complementary to founder's GTM gap, BUT consultant-not-founder risk + marketing≠dev-sales mismatch. Play = discovery call → trial as sales-partner → co-founder decision at Sep 27. Not yet contacted.
