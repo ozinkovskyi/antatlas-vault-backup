@@ -52,6 +52,7 @@ target: 2026-06-20
 
 ## Linked
 
+- [[discovery-sequence]] — Apollo sequence (email×3 + LinkedIn×2) + copy + weekly research/add operating plan (built 2026-06-24)
 - [[ATL-073-story-wedge-reframing-ai-bill]] — sibling work; same wedge powers both copy and ICP
 - [[ATL-074-story-doc-schema-authority]] — schema authority makes the MCP value defensible per-customer
 - [[ref_sales_partner_kit]] — to be updated §9 same Pre-flight window (sales partner kit lead with AI-cost economics)
