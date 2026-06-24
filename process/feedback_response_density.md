@@ -1,8 +1,10 @@
 ---
 name: feedback-response-density
-description: Response volume caps + structural rules to match user's repeated requests for "лаконично" / "коротко" / "без воды". Caps tactical Qs at ~150 words, strategic Qs at ~500 words, only multi-section synthesis when explicitly requested. Bans reflexive "save to memory?" offers, unsolicited "anti-patterns" tables, pre-summary + body + post-summary triple-redundancy. Lead-with-answer is necessary but not sufficient — also cap total length.
-metadata:
+description: "Response volume caps + structural rules to match user's repeated requests for \"лаконично\" / \"коротко\" / \"без воды, но сохраняй суть\". Structure is the compression tool; cut padding NOT the core reasoning/caveat/number that makes the answer actionable. Caps tactical Qs at ~150 words, strategic Qs at ~500 words, only multi-section synthesis when explicitly requested. Bans reflexive \"save to memory?\" offers, unsolicited \"anti-patterns\" tables, pre-summary + body + post-summary triple-redundancy. Lead-with-answer is necessary but not sufficient — also cap total length."
+metadata: 
+  node_type: memory
   type: feedback
+  originSessionId: 2bfc40ba-3752-47e3-8b6d-27a5ae6831df
 ---
 
 # Response density discipline
@@ -33,9 +35,18 @@ metadata:
 - **Tables OK** when content is comparison-shaped (≥3 items × ≥3 fields). Single-cell tables for one piece of info are bloat.
 - **Wikilinks `[[name]]` over restating linked content.** If [[feedback_lead_with_answer]] already says X, link don't restate.
 
+**Structure + substance balance (added 2026-06-24):**
+
+Concise ≠ shallow. User restated the rule as "структурно, concise, без воды, но сохраняй суть" — the explicit "но сохраняй суть" is the guardrail against over-trimming. Cut padding, NOT substance:
+
+- **Padding to cut:** preamble, restated question, hedging, recaps, reflexive offers, decorative tables, "as we discussed" filler.
+- **Substance to KEEP:** the actual reasoning behind a recommendation, the trade-off that makes a call non-obvious, the one caveat that changes the decision, the concrete number/path/name. A 60-word answer missing the "why" is worse than a 120-word answer that has it.
+- **Structure IS the compression tool.** A tight table or 4 labeled bullets carry more substance per word than a prose paragraph. Reach for structure to stay dense, not to decorate.
+- **Test:** could the user act correctly on this without asking a follow-up? If trimming forces an obvious follow-up ("why?", "which one?"), I cut substance, not water. Restore it.
+
 **Defer-by-default heuristic:**
 
-When uncertain whether to include something, leave it out. User can ask "expand X" or "show Y" if needed. Cost of under-explaining < cost of over-explaining for this user (who optimizes for fast scan and action).
+When uncertain whether to include something non-essential, leave it out. User can ask "expand X" if needed. Cost of under-explaining < cost of over-explaining — BUT this applies to optional detail, not to the core reasoning that makes the answer trustworthy (see substance balance above).
 
 **Counter-patterns observed in 2026-06-22 session (concrete failures):**
 
