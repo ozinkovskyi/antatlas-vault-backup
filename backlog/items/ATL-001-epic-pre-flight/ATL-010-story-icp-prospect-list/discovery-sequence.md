@@ -81,7 +81,12 @@ Hi {{first_name}} — this is my last note, I don't want to crowd your inbox. I 
 ## Operating Plan
 
 ### A. Research (weekly, ~2h block — Monday)
-1. **Saved Apollo search** (configure once): Titles = Head of AI Eng · Director Platform Eng · Staff Eng (DevEx/Platform) · VP Eng. Employees 201–1000. Location US+Canada. Technologies Confluence+GitHub.
+1. **Saved Apollo search** (configure once). Title priority — sharpest pain first:
+   - **Tier 1 (target first — owns the pain):** Platform Engineer · Developer Experience (DevEx) Engineer · Developer Productivity Engineer · AI Enablement / AI Tooling lead
+   - **Tier 2 (rich pain signal):** Staff Engineer (Platform/DevEx) · Senior Engineer (cross-cutting)
+   - **Tier 3 (pain + budget — hold for pilot):** Head of AI Engineering · Director Platform Eng · VP Engineering
+   - Employees 201–1000. Location US+Canada. Technologies Confluence+GitHub.
+   - **Why this order:** DevEx/Platform owns docs + onboarding + AI-tooling rollout → feels doc-drift AND AI-on-stale-context daily and is *accountable* for it (not just tolerating). Leads feel it abstractly via metrics — bring them in at pilot for authority/budget, not raw discovery.
 2. **Screen for trigger** (ATL-010 rule — no trigger = no add): LinkedIn posts (Cursor bill / Copilot ROI / AI spend, last 60d) · GitHub orgs with `.cursor/` `.claude/` configs · YC W25/S25/W26 · Cursor/Anthropic case studies.
 3. **Save to List** only those with trigger + AI-spend signal. Target ~100–125/week.
 
